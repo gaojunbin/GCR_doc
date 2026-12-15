@@ -56,7 +56,7 @@ fi
 # Build everything aside first, then move it in, so a request never reads a
 # half written tarball.
 rm -rf "$stage"
-mkdir -p "$stage"
+mkdir -p "$stage/data"
 git -C "$mirror" archive --format=tar.gz --prefix=GCR/ HEAD > "$stage/gcr.tar.gz"
 cp "$mirror/install_gcr.sh" "$stage/install.sh"
 printf '%s\n' "$commit" > "$stage/gcr.commit"
@@ -65,5 +65,15 @@ chmod 644 "$stage/gcr.tar.gz" "$stage/install.sh" "$stage/gcr.commit"
 mv "$stage/gcr.tar.gz" "$html/gcr.tar.gz"
 mv "$stage/install.sh" "$html/install.sh"
 mv "$stage/gcr.commit" "$html/gcr.commit"
+
+# Also mirror latest Markdown and PDF manuals from GCR/doc into html/data/.
+mkdir -p "$html/data"
+for doc_file in manual.md manual-en.md manual.pdf manual-en.pdf; do
+    if [ -f "$mirror/doc/$doc_file" ]; then
+        cp "$mirror/doc/$doc_file" "$stage/data/$doc_file"
+        chmod 644 "$stage/data/$doc_file"
+        mv "$stage/data/$doc_file" "$html/data/$doc_file"
+    fi
+done
 
 log "published $commit"

@@ -1,1743 +1,521 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>GCR Documentation</title>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(180deg, #f5f5f7 0%, #ffffff 100%);
-            color: #1d1d1f;
-            line-height: 1.6;
-            letter-spacing: -0.01em;
-        }
-        header {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-            color: #1d1d1f;
-            padding: 40px 20px;
-            text-align: center;
-            box-shadow: 0 1px 10px rgba(0, 0, 0, 0.05);
-        }
-        nav {
-            margin: 0;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            text-align: center;
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        nav a {
-            color: #1d1d1f;
-            text-decoration: none;
-            cursor: pointer;
-            font-weight: 500;
-            font-size: 17px;
-            padding: 12px 20px;
-            border-radius: 20px;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            position: relative;
-        }
-        nav a:hover {
-            background: rgba(0, 113, 227, 0.1);
-            color: #0071e3;
-            transform: translateY(-1px);
-        }
-        nav a:active {
-            transform: translateY(0);
-        }
-        main {
-            max-width: 100%;
-            margin: auto;
-            background: transparent;
-            padding-top: 20px;
-        }
-        section {
-            display: none; /* 默认隐藏所有内容 */
-        }
-        section.active {
-            display: block; /* 显示被激活的部分 */
-        }
-        footer {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            color: #86868b;
-            text-align: center;
-            padding: 20px;
-            border-top: 1px solid rgba(0, 0, 0, 0.08);
-            margin-top: 80px;
-            font-size: 14px;
-        }
-        .lang-switch {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-        }
-        .lang-switch button {
-            margin-left: 10px;
-            padding: 5px 10px;
-            cursor: pointer;
-        }
-    </style>
-    <script>
-        function switchLanguage(lang) {
-            const elements = document.querySelectorAll('[data-lang]');
-            elements.forEach(element => {
-                if (element.getAttribute('data-lang') === lang) {
-                    element.style.display = 'block';
-                } else {
-                    element.style.display = 'none';
-                }
-            });
-
-            const titles = document.querySelectorAll('h1');
-            titles.forEach(title => {
-                if (title.getAttribute('data-lang') === lang) {
-                    title.classList.add('active'); // 添加 active 类，触发动画
-                    title.style.display = 'block'; // 确保显示
-                } else {
-                    title.classList.remove('active'); // 移除 active 类
-                    title.style.display = 'none'; // 隐藏其他语言标题
-                }
-            });
-        }
-
-        function showSection(sectionId) {
-            const sections = document.querySelectorAll('section');
-            sections.forEach(section => {
-                if (section.id === sectionId) {
-                    section.classList.add('active');
-                } else {
-                    section.classList.remove('active');
-                }
-            });
-        }
-
-        window.onload = function() {
-            switchLanguage('zh');
-            // 默认显示 Home 部分
-            showSection('home');
-        }
-    </script>
+    <title>GCR — Make Your Shell More Powerful</title>
+    <meta name="description" content="GCR: All-in-one Zsh interactive toolkit, AI coding agent hub, smart SSH & file transfer, trash-safe delete, and 35+ one-click server installers.">
+    <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+    <div class="ambient-bg" aria-hidden="true"></div>
 
-<header>
-    <h1 data-lang="zh" style="font-size: 72px; font-weight: 800; margin: 0 0 16px; letter-spacing: -0.02em;">GCR</h1>
-    <h1 data-lang="zh" class="animated-title" style="font-size: 32px; font-weight: 500; color: #86868b; margin: 0;">让你的Shell更加强大</h1>
-    <h1 data-lang="en" style="font-size: 72px; font-weight: 800; margin: 0 0 16px; letter-spacing: -0.02em; display:none;">GCR</h1>
-    <h1 data-lang="en" class="animated-title" style="font-size: 32px; font-weight: 500; color: #86868b; margin: 0; display:none;">Make your shell more powerful</h1>
-    <div class="lang-switch">
-        <button class="apple-button" onclick="switchLanguage('zh')">&nbsp; &nbsp;中文&nbsp; &nbsp;</button>
-        <button class="apple-button" onclick="switchLanguage('en')">English</button>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container navbar-inner">
+            <a href="#overview" class="brand" aria-label="GCR Home">
+                <!-- Exact 14x5 pixel matrix of GCR's terminal logo -->
+                <svg class="brand-mark" viewBox="0 0 28 10" fill="none" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="gcr-grad" x1="0" y1="0" x2="28" y2="0" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="50%" stop-color="#60a5fa"/>
+                            <stop offset="100%" stop-color="#a78bfa"/>
+                        </linearGradient>
+                    </defs>
+                    <g fill="url(#gcr-grad)">
+                        <!-- G (cols 0-3) -->
+                        <rect x="2" y="0" width="6" height="2" rx="0.4"/>
+                        <rect x="0" y="2" width="2" height="6" rx="0.4"/>
+                        <rect x="4" y="4" width="4" height="2" rx="0.4"/>
+                        <rect x="6" y="6" width="2" height="2" rx="0.4"/>
+                        <rect x="2" y="8" width="6" height="2" rx="0.4"/>
+                        <!-- C (cols 5-8) -->
+                        <rect x="12" y="0" width="6" height="2" rx="0.4"/>
+                        <rect x="10" y="2" width="2" height="6" rx="0.4"/>
+                        <rect x="12" y="8" width="6" height="2" rx="0.4"/>
+                        <!-- R (cols 10-13) -->
+                        <rect x="20" y="0" width="6" height="2" rx="0.4"/>
+                        <rect x="20" y="2" width="2" height="8" rx="0.4"/>
+                        <rect x="26" y="2" width="2" height="2" rx="0.4"/>
+                        <rect x="22" y="4" width="4" height="2" rx="0.4"/>
+                        <rect x="24" y="6" width="2" height="2" rx="0.4"/>
+                        <rect x="26" y="8" width="2" height="2" rx="0.4"/>
+                    </g>
+                </svg>
+                <span class="brand-badge">zsh</span>
+            </a>
+
+            <nav class="nav-links" aria-label="Main Navigation">
+                <a href="#overview" class="active" data-zh="概览" data-en="Overview">概览</a>
+                <a href="#install" data-zh="一键安装" data-en="Install">一键安装</a>
+                <a href="#guide" data-zh="使用指南" data-en="Guide">使用指南</a>
+                <a href="#commands" data-zh="命令速查" data-en="Commands">命令速查</a>
+                <a href="#faq" data-zh="常见问题" data-en="FAQ">常见问题</a>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="lang-toggle" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn active" data-lang-btn="zh">中</button>
+                    <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+                </div>
+                <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+                    <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <a class="icon-btn" href="https://github.com/gaojunbin/GCR" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" title="GitHub">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero & Interactive Terminal Showcase -->
+        <section id="overview" class="hero">
+            <div class="container">
+                <div class="hero-pill">
+                    <span class="pulse-dot"></span>
+                    <span data-zh="全新交互式 TUI · AI 编程全家桶 · 35+ 一键工具" data-en="Interactive TUI · AI Coding Hub · 35+ One-Click Installers">全新交互式 TUI · AI 编程全家桶 · 35+ 一键工具</span>
+                </div>
+
+                <h1>
+                    <span data-zh="让你的终端，" data-en="Make your shell ">让你的终端，</span><span class="gradient-text" data-zh="生而强大" data-en="effortlessly powerful">生而强大</span>
+                </h1>
+
+                <p class="hero-sub" data-zh="基于 Zsh 与 Powerlevel10k 打造的现代终端效率套件：原生键盘检索菜单、AI 编程助手一键管理、拖拽文件传输、安全回收站与服务器工具箱，一行命令开箱即用。" data-en="A modern Zsh productivity suite &amp; server toolkit: keyboard-driven fuzzy TUI menus, unified AI coding agents, drag-and-drop terminal transfers, trash-safe deletion, and 35+ installers in one line.">
+                    基于 Zsh 与 Powerlevel10k 打造的现代终端效率套件：原生键盘检索菜单、AI 编程助手一键管理、拖拽文件传输、安全回收站与服务器工具箱，一行命令开箱即用。
+                </p>
+
+                <!-- Hero One-Click Install Bar -->
+                <div class="hero-install-bar">
+                    <span class="prompt-sym">$</span>
+                    <code>curl -fsSL https://gcr.junbingao.com/install.sh | sh</code>
+                    <button type="button" class="copy-pill-btn" id="hero-copy-btn" data-zh="一键复制" data-en="Copy">一键复制</button>
+                </div>
+
+                <div class="hero-meta">
+                    <span><span class="check-dot">✓</span> macOS / Ubuntu / Debian</span>
+                    <span><span class="check-dot">✓</span> <span data-zh="无 root 权限 / NUS HPC / NSCC" data-en="No-sudo Linux / NUS HPC / NSCC">无 root 权限 / NUS HPC / NSCC</span></span>
+                    <span><span class="check-dot">✓</span> <span data-zh="离线秒启 · 自动复用已有 Zsh" data-en="Offline-fast startup · Reuses existing Zsh">离线秒启 · 自动复用已有 Zsh</span></span>
+                </div>
+
+                <!-- Interactive High-DPI Terminal Showcase -->
+                <div class="stage-wrapper" aria-label="Interactive Terminal Demos">
+                    <div class="demo-tabs" id="demo-tabs"></div>
+
+                    <div class="terminal-window">
+                        <div class="terminal-chrome">
+                            <div class="chrome-dots" aria-hidden="true">
+                                <span class="dot-r"></span>
+                                <span class="dot-y"></span>
+                                <span class="dot-g"></span>
+                            </div>
+                            <div class="chrome-title" id="terminal-title">zsh — GCR</div>
+                            <div class="chrome-controls">
+                                <button type="button" class="term-ctrl-btn" id="demo-play-btn">暂停</button>
+                                <button type="button" class="term-ctrl-btn" id="demo-replay-btn">重播</button>
+                            </div>
+                        </div>
+
+                        <div class="terminal-screen" id="terminal-screen" aria-live="polite"></div>
+
+                        <div class="terminal-caption-bar">
+                            <p class="terminal-caption-text" id="terminal-caption"></p>
+                            <div class="terminal-caption-nav">
+                                <button type="button" class="term-ctrl-btn" id="demo-prev-btn" aria-label="Previous demo">←</button>
+                                <button type="button" class="term-ctrl-btn" id="demo-next-btn" aria-label="Next demo">→</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- One-Click Installation Section -->
+        <section id="install" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">INSTALLATION</span>
+                    <h2 data-zh="一行命令，全平台就绪" data-en="One command, ready everywhere">一行命令，全平台就绪</h2>
+                    <p data-zh="自动探测系统环境并优先复用已有 Zsh，不覆盖原有配置，30 秒内完成初始化。" data-en="Auto-detects your environment, reuses existing Zsh when available, and backs up your old ~/.zshrc safely.">自动探测系统环境并优先复用已有 Zsh，不覆盖原有配置，30 秒内完成初始化。</p>
+                </div>
+
+                <div class="install-card">
+                    <div class="env-pills" role="tablist" aria-label="Install Target">
+                        <button type="button" class="env-pill active" data-target="auto" data-zh="自动检测（推荐）" data-en="Auto Detect (Recommended)">自动检测（推荐）</button>
+                        <button type="button" class="env-pill" data-target="macos">macOS</button>
+                        <button type="button" class="env-pill" data-target="ubuntu" data-zh="Ubuntu / Debian" data-en="Ubuntu / Debian">Ubuntu / Debian</button>
+                        <button type="button" class="env-pill" data-target="nosudo" data-zh="无 sudo / HPC" data-en="No-sudo / HPC">无 sudo / HPC</button>
+                        <button type="button" class="env-pill" data-target="nscc">NSCC</button>
+                        <button type="button" class="env-pill" data-target="github" data-zh="GitHub 备用源" data-en="GitHub Fallback">GitHub 备用源</button>
+                    </div>
+
+                    <div class="install-cmd-box">
+                        <pre><code id="install-cmd-text">curl -fsSL https://gcr.junbingao.com/install.sh | sh</code></pre>
+                        <button type="button" class="copy-pill-btn" id="install-copy-btn" data-zh="复制命令" data-en="Copy">复制命令</button>
+                    </div>
+
+                    <p class="install-env-note" id="install-env-note"></p>
+
+                    <div class="install-steps-grid">
+                        <div class="install-step">
+                            <div class="step-num">01</div>
+                            <h4 data-zh="粘贴执行" data-en="Paste &amp; Run">粘贴执行</h4>
+                            <p data-zh="在任意终端粘贴上方命令，优先通过高速镜像下载，不可达时自动回退 GitHub。" data-en="Paste into your terminal. Fetches from the fast mirror first and falls back to GitHub automatically.">在任意终端粘贴上方命令，优先通过高速镜像下载，不可达时自动回退 GitHub。</p>
+                        </div>
+                        <div class="install-step">
+                            <div class="step-num">02</div>
+                            <h4 data-zh="回车确认" data-en="Confirm Target">回车确认</h4>
+                            <p data-zh="安装器自动高亮你的系统；Linux 上若已有 Zsh 默认直接复用，原有 ~/.zshrc 自动备份。" data-en="Your detected OS is pre-selected. Reuses existing Zsh by default on Linux and backs up ~/.zshrc.">安装器自动高亮你的系统；Linux 上若已有 Zsh 默认直接复用，原有 ~/.zshrc 自动备份。</p>
+                        </div>
+                        <div class="install-step">
+                            <div class="step-num">03</div>
+                            <h4 data-zh="重启开启" data-en="Launch Zsh">重启开启</h4>
+                            <p data-zh="执行提示的 exec zsh -l，立刻输入 ohmyshell 或 ohmytool 探索全部工具。" data-en="Run the printed exec zsh -l, then type ohmyshell or ohmytool to explore everything.">执行提示的 exec zsh -l，立刻输入 ohmyshell 或 ohmytool 探索全部工具。</p>
+                        </div>
+                    </div>
+
+                    <details class="manual-accordion">
+                        <summary>
+                            <span data-zh="高级选项与离线 / 手动安装（展开查看）" data-en="Advanced flags &amp; manual / offline installation">高级选项与离线 / 手动安装（展开查看）</span>
+                            <span>▾</span>
+                        </summary>
+                        <div class="manual-accordion-body">
+                            <p data-zh="非交互安装与常用环境变量：" data-en="Non-interactive flags &amp; environment variables:">非交互安装与常用环境变量：</p>
+                            <div class="mini-code"># 强制复用已有 Zsh（跳过 apt / 源码编译 / chsh）
+GCR_TARGET=ubuntu GCR_SKIP_ZSH=1 curl -fsSL https://gcr.junbingao.com/install.sh | sh
+
+# 从本地已克隆的仓库安装（无需联网）
+git clone https://github.com/gaojunbin/GCR.git && cd GCR
+sh ./install_gcr.sh</div>
+                            <p data-zh="如需迁移原 ~/.bashrc 里的自定义变量，建议单独放入 ~/.custom.zsh，并在 ~/.zshrc 末尾追加 source ~/.custom.zsh。如需查看纯手动 5 步配置，请参阅完整 PDF 手册。" data-en="To migrate personal exports from ~/.bashrc, place them in ~/.custom.zsh and append `source ~/.custom.zsh` to ~/.zshrc.">如需迁移原 ~/.bashrc 里的自定义变量，建议单独放入 ~/.custom.zsh，并在 ~/.zshrc 末尾追加 source ~/.custom.zsh。</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- Usage Guide Section -->
+        <section id="guide" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">USER GUIDE</span>
+                    <h2 data-zh="两个入口，掌控一切" data-en="Two hubs, zero friction">两个入口，掌控一切</h2>
+                    <p data-zh="无需背诵繁杂命令名——先认识 GCR 的双入口架构，再安装下方 5 组核心效率套件。" data-en="No need to memorize dozens of commands — start with two interactive hubs, then enable the core stack below.">无需背诵繁杂命令名——先认识 GCR 的双入口架构，再安装下方 5 组核心效率套件。</p>
+                </div>
+
+                <!-- Two-Hub Architecture -->
+                <div class="arch-grid">
+                    <div class="arch-card">
+                        <div class="arch-head">
+                            <span class="arch-cmd">ohmyshell</span>
+                            <span class="arch-tag" data-zh="日常 Shell 增强中心" data-en="Daily Shell Hub">日常 Shell 增强中心</span>
+                        </div>
+                        <p data-zh="聚合日常高频操作模块，进入后可用方向键或 / 实时筛选，按 q / Esc 随时返回上一级。" data-en="Your daily interactive command hub. Navigate with arrows, press / to filter live, and q / Esc to return.">聚合日常高频操作模块，进入后可用方向键或 / 实时筛选，按 q / Esc 随时返回上一级。</p>
+                        <div class="arch-chips">
+                            <button type="button" class="cmd-chip" data-copy-inline="mytool">mytool</button>
+                            <button type="button" class="cmd-chip" data-copy-inline="mygit">mygit</button>
+                            <button type="button" class="cmd-chip" data-copy-inline="myenv">myenv</button>
+                            <button type="button" class="cmd-chip" data-copy-inline="mypip">mypip</button>
+                            <button type="button" class="cmd-chip" data-copy-inline="mygpu">mygpu</button>
+                            <button type="button" class="cmd-chip" data-copy-inline="mypermission">mypermission</button>
+                            <button type="button" class="cmd-chip" data-copy-inline="myupdate">myupdate</button>
+                        </div>
+                    </div>
+
+                    <div class="arch-card">
+                        <div class="arch-head">
+                            <span class="arch-cmd">ohmytool</span>
+                            <span class="arch-tag" data-zh="35+ 一键安装工具箱" data-en="35+ One-Click Installers">35+ 一键安装工具箱</span>
+                        </div>
+                        <p data-zh="按 10 大场景分类的一键安装目录，内置全局 all 搜索视图；自动兼容 docker compose v2，绝不污染工作目录。" data-en="Categorized catalog across 10 domains with a searchable all-tools view. Supports docker compose v2 cleanly.">按 10 大场景分类的一键安装目录，内置全局 all 搜索视图；自动兼容 docker compose v2，绝不污染工作目录。</p>
+                        <div class="arch-chips">
+                            <button type="button" class="cmd-chip" data-copy-inline="install_aicoding">install_aicoding</button>
+                            <button type="button" class="cmd-chip" data-copy-inline="install_base">install_base</button>
+                            <button type="button" class="cmd-chip" data-copy-inline="install_tssh">install_tssh</button>
+                            <button type="button" class="cmd-chip" data-copy-inline="install_safe_rm">install_safe_rm</button>
+                            <button type="button" class="cmd-chip" data-copy-inline="install_discard_vim">install_discard_vim</button>
+                            <button type="button" class="cmd-chip" data-copy-inline="install_docker">install_docker</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 Essential Stack Cards -->
+                <div class="essentials-grid">
+                    <!-- 1. AI Coding Agents -->
+                    <article class="essential-card">
+                        <div class="essential-top">
+                            <div class="essential-icon purple">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15 8.5L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L9 8.5L12 2Z"/></svg>
+                            </div>
+                            <span class="essential-badge">HOT</span>
+                        </div>
+                        <h3 data-zh="AI 编程助手全家桶" data-en="AI Coding Agents">AI 编程助手全家桶</h3>
+                        <p data-zh="批量检查版本、安装和升级 Claude Code、Codex、Cursor CLI、Grok、Antigravity、Pi 与 Herdr，提供极速启动与端点校验配置。" data-en="Check versions, install &amp; update Claude Code, Codex, Cursor CLI, Grok, Antigravity, Pi &amp; Herdr with instant launchers.">批量检查版本、安装和升级 Claude Code、Codex、Cursor CLI、Grok、Antigravity、Pi 与 Herdr，提供极速启动与端点校验配置。</p>
+                        <div class="essential-cmds">
+                            <button type="button" class="cmd-row" data-copy-inline="install_aicoding">
+                                <span>install_aicoding</span>
+                                <span class="cmd-label" data-zh="批量安装/更新" data-en="install / update">批量安装/更新</span>
+                            </button>
+                            <button type="button" class="cmd-row" data-copy-inline="cx_init">
+                                <span>cx_init / pi_init</span>
+                                <span class="cmd-label" data-zh="端点与 Key 配置" data-en="endpoint setup">端点与 Key 配置</span>
+                            </button>
+                            <button type="button" class="cmd-row" data-copy-inline="cc">
+                                <span>cc · cx · cursor · pi</span>
+                                <span class="cmd-label" data-zh="极速启动" data-en="launchers">极速启动</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 2. Tssh & trzsz -->
+                    <article class="essential-card">
+                        <div class="essential-top">
+                            <div class="essential-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="7 10 11 13 7 16"/><line x1="13" y1="16" x2="17" y2="16"/></svg>
+                            </div>
+                            <span class="essential-badge" data-zh="必装" data-en="ESSENTIAL">必装</span>
+                        </div>
+                        <h3 data-zh="Tssh &amp; trzsz 智能传输" data-en="Tssh &amp; trzsz Transfer">Tssh &amp; trzsz 智能传输</h3>
+                        <p data-zh="多服务器分组模糊检索登录；本地拖拽文件进终端即可上传，download 菜单点选直接回传本地。" data-en="Grouped fuzzy SSH server picker, drag-and-drop terminal upload, and interactive download selector.">多服务器分组模糊检索登录；本地拖拽文件进终端即可上传，download 菜单点选直接回传本地。</p>
+                        <div class="essential-cmds">
+                            <button type="button" class="cmd-row" data-copy-inline="install_tssh">
+                                <span>install_tssh</span>
+                                <span class="cmd-label" data-zh="本地电脑" data-en="local">本地电脑</span>
+                            </button>
+                            <button type="button" class="cmd-row" data-copy-inline="install_trzsz">
+                                <span>install_trzsz</span>
+                                <span class="cmd-label" data-zh="远程服务器" data-en="server">远程服务器</span>
+                            </button>
+                        </div>
+                        <button type="button" class="card-action-btn" data-modal="ssh" data-zh="查看 ~/.ssh/config 模板 →" data-en="View ~/.ssh/config template →">查看 ~/.ssh/config 模板 →</button>
+                    </article>
+
+                    <!-- 3. Safe-RM -->
+                    <article class="essential-card">
+                        <div class="essential-top">
+                            <div class="essential-icon emerald">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <span class="essential-badge" data-zh="必装" data-en="ESSENTIAL">必装</span>
+                        </div>
+                        <h3 data-zh="safe-rm 安全回收站" data-en="safe-rm Trash Guard">safe-rm 安全回收站</h3>
+                        <p data-zh="取代高危 rm：文件与文件夹统一使用 del 移入回收站，同名自动加时间戳防覆盖，大文件超 10GB 提醒。" data-en="Replaces destructive rm: unified del for files &amp; folders with timestamped Trash recovery and 10GB warnings.">取代高危 rm：文件与文件夹统一使用 del 移入回收站，同名自动加时间戳防覆盖，大文件超 10GB 提醒。</p>
+                        <div class="essential-cmds">
+                            <button type="button" class="cmd-row" data-copy-inline="install_safe_rm">
+                                <span>install_safe_rm</span>
+                                <span class="cmd-label" data-zh="一键安装" data-en="install">一键安装</span>
+                            </button>
+                            <button type="button" class="cmd-row" data-copy-inline="empty_trash">
+                                <span>del · delf · empty_trash</span>
+                                <span class="cmd-label" data-zh="日常使用" data-en="usage">日常使用</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 4. Code Remote Editor -->
+                    <article class="essential-card">
+                        <div class="essential-top">
+                            <div class="essential-icon amber">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <span class="essential-badge" data-zh="推荐" data-en="RECOMMENDED">推荐</span>
+                        </div>
+                        <h3 data-zh="code 远程文件编辑" data-en="Remote `code` Editing">code 远程文件编辑</h3>
+                        <p data-zh="在远程服务器直接输入 code file，通过 rmate 自动唤起本地 VS Code 或 Sublime 编辑并保存即同步。" data-en="Run `code file` on any SSH server to edit in your local VS Code or Sublime with instant save-back sync.">在远程服务器直接输入 code file，通过 rmate 自动唤起本地 VS Code 或 Sublime 编辑并保存即同步。</p>
+                        <div class="essential-cmds">
+                            <button type="button" class="cmd-row" data-copy-inline="install_discard_vim">
+                                <span>install_discard_vim</span>
+                                <span class="cmd-label" data-zh="服务器端" data-en="server">服务器端</span>
+                            </button>
+                            <button type="button" class="cmd-row" data-copy-inline="code ">
+                                <span>code &lt;filename&gt;</span>
+                                <span class="cmd-label" data-zh="本地/远程通用" data-en="local &amp; SSH">本地/远程通用</span>
+                            </button>
+                        </div>
+                        <button type="button" class="card-action-btn" data-modal="rmate" data-zh="查看 VS Code 插件配置 →" data-en="View VS Code plugin setup →">查看 VS Code 插件配置 →</button>
+                    </article>
+
+                    <!-- 5. Autojump & Base CLI -->
+                    <article class="essential-card">
+                        <div class="essential-top">
+                            <div class="essential-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                            </div>
+                            <span class="essential-badge" data-zh="高频" data-en="DAILY">高频</span>
+                        </div>
+                        <h3 data-zh="Autojump &amp; 模糊补全" data-en="Autojump &amp; Fuzzy Shell">Autojump &amp; 模糊补全</h3>
+                        <p data-zh="一次多选装齐 autojump、fzf、trzsz 与 safe-rm；搭配内置 zsh-myincr 大小写不敏感补全，效率翻倍。" data-en="Multi-select install autojump, fzf, trzsz &amp; safe-rm in one step, paired with built-in fuzzy completion.">一次多选装齐 autojump、fzf、trzsz 与 safe-rm；搭配内置 zsh-myincr 大小写不敏感补全，效率翻倍。</p>
+                        <div class="essential-cmds">
+                            <button type="button" class="cmd-row" data-copy-inline="install_base">
+                                <span>install_base</span>
+                                <span class="cmd-label" data-zh="多选批量装" data-en="batch install">多选批量装</span>
+                            </button>
+                            <button type="button" class="cmd-row" data-copy-inline="j ">
+                                <span>j &lt;keyword&gt;</span>
+                                <span class="cmd-label" data-zh="高频目录秒跳" data-en="smart jump">高频目录秒跳</span>
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- 6. Interactive TUI Shortcuts -->
+                    <article class="essential-card">
+                        <div class="essential-top">
+                            <div class="essential-icon emerald">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+                            </div>
+                            <span class="essential-badge">TUI</span>
+                        </div>
+                        <h3 data-zh="交互菜单快捷键" data-en="TUI Keybindings">交互菜单快捷键</h3>
+                        <p data-zh="所有 GCR 菜单与多选列表共享同一套极速键盘操控，长列表自动滚动无卡顿。" data-en="Every GCR single-select &amp; multi-select menu shares the same instant keyboard ergonomics.">所有 GCR 菜单与多选列表共享同一套极速键盘操控，长列表自动滚动无卡顿。</p>
+                        <div class="kbd-list">
+                            <div class="kbd-item"><kbd>↑</kbd><kbd>↓</kbd> <span data-zh="移动光标" data-en="Move">移动光标</span></div>
+                            <div class="kbd-item"><kbd>/</kbd> <span data-zh="实时搜索" data-en="Live filter">实时搜索</span></div>
+                            <div class="kbd-item"><kbd>Space</kbd> <span data-zh="多选勾选" data-en="Toggle pick">多选勾选</span></div>
+                            <div class="kbd-item"><kbd>a</kbd> <span data-zh="全选/反选" data-en="Select all">全选/反选</span></div>
+                            <div class="kbd-item"><kbd>PgUp</kbd> <span data-zh="快速翻页" data-en="Page scroll">快速翻页</span></div>
+                            <div class="kbd-item"><kbd>q</kbd><kbd>Esc</kbd> <span data-zh="返回上级" data-en="Go back">返回上级</span></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Searchable Command Reference Center -->
+        <section id="commands" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">COMMAND REFERENCE</span>
+                    <h2 data-zh="全量命令速查中心" data-en="Interactive Command Reference">全量命令速查中心</h2>
+                    <p data-zh="支持按命令名、功能关键词实时检索，点击任意命令直接复制；也可下载完整离线 PDF 手册。" data-en="Instant multi-word search across every GCR command and installer. Click to copy, or download the full PDF manual.">支持按命令名、功能关键词实时检索，点击任意命令直接复制；也可下载完整离线 PDF 手册。</p>
+                </div>
+
+                <div class="cmd-center-bar">
+                    <div class="search-box">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="search" id="cmd-search" autocomplete="off"
+                            placeholder="搜索命令、场景或关键词（例如：gpu、ssh、codex、docker、conda）..."
+                            data-zh="搜索命令、场景或关键词（例如：gpu、ssh、codex、docker、conda）..."
+                            data-en="Search commands or keywords (e.g. gpu, ssh, codex, docker, conda)...">
+                        <kbd class="search-kbd">/</kbd>
+                    </div>
+
+                    <div class="manual-downloads">
+                        <a id="manual-pdf-link" href="data/manual.pdf" download class="btn-secondary">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span data-zh="下载 PDF 手册" data-en="Download PDF">下载 PDF 手册</span>
+                        </a>
+                        <a id="manual-md-link" href="https://github.com/gaojunbin/GCR/blob/master/doc/manual.md" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                            <span data-zh="Markdown 原文" data-en="Markdown">Markdown 原文</span> ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="cat-pills" id="cat-pills"></div>
+                <div class="cmd-count-meta" id="cmd-count"></div>
+                <div class="cmd-grid" id="cmd-grid"></div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">FAQ</span>
+                    <h2 data-zh="常见问题" data-en="Frequently Asked Questions">常见问题</h2>
+                    <p data-zh="字体图标、离线启动、配置迁移与日常排错速答。" data-en="Quick answers on Nerd Fonts, offline startup, shell migration, and more.">字体图标、离线启动、配置迁移与日常排错速答。</p>
+                </div>
+
+                <div class="faq-list">
+                    <details class="faq-item" open>
+                        <summary data-zh="终端图标显示成方框或乱码怎么办？" data-en="Why do prompt icons show as boxes or question marks?">终端图标显示成方框或乱码怎么办？</summary>
+                        <div class="faq-body" data-html data-zh="Powerlevel10k 主题依赖 Nerd Font 图标。请在本地终端（iTerm2、Ghostty、WezTerm、Tabby、VS Code 终端）中选择任意 Nerd Font（推荐 <code>MesloLGS NF</code> 或 <code>JetBrainsMono Nerd Font</code>）。GCR 仓库的 <code>fonts/</code> 目录也附带了字体文件。" data-en="Powerlevel10k uses Nerd Font glyphs. Select any Nerd Font (such as <code>MesloLGS NF</code> or <code>JetBrainsMono Nerd Font</code>) in your terminal preferences. Font files are also included in the GCR repo under <code>fonts/</code>.">
+                            Powerlevel10k 主题依赖 Nerd Font 图标。请在本地终端（iTerm2、Ghostty、WezTerm、Tabby、VS Code 终端）中选择任意 Nerd Font（推荐 <code>MesloLGS NF</code> 或 <code>JetBrainsMono Nerd Font</code>）。GCR 仓库的 <code>fonts/</code> 目录也附带了字体文件。
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary data-zh="离线环境安装后，提示符没有显示 Git 分支状态？" data-en="Git status is missing from the prompt after an offline install?">离线环境安装后，提示符没有显示 Git 分支状态？</summary>
+                        <div class="faq-body" data-html data-zh="为了保证弱网或无网环境下终端依然秒开，GCR 绝不在启动阶段自动联网拉取依赖。联网后执行一次 <code>gcr_repair_prompt</code> 并重启终端，即可补全 <code>gitstatusd</code>。" data-en="GCR never blocks shell startup on network requests. Once online, run <code>gcr_repair_prompt</code> and restart your shell to install <code>gitstatusd</code>.">
+                            为了保证弱网或无网环境下终端依然秒开，GCR 绝不在启动阶段自动联网拉取依赖。联网后执行一次 <code>gcr_repair_prompt</code> 并重启终端，即可补全 <code>gitstatusd</code>。
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary data-zh="如何迁移原本 ~/.bashrc 或旧 ~/.zshrc 里的配置？" data-en="How do I migrate my previous ~/.bashrc or ~/.zshrc settings?">如何迁移原本 ~/.bashrc 或旧 ~/.zshrc 里的配置？</summary>
+                        <div class="faq-body" data-html data-zh="覆盖安装前，原有的 <code>~/.zshrc</code> 会自动备份到 <code>~/.zshrc.gcr-backup</code>。推荐将你自定义的 <code>export</code>、<code>alias</code> 整理进独立文件 <code>~/.custom.zsh</code>，再在 <code>~/.zshrc</code> 末尾加上 <code>source ~/.custom.zsh</code>，后续升级 GCR 互不干扰。" data-en="Your previous <code>~/.zshrc</code> is automatically backed up to <code>~/.zshrc.gcr-backup</code>. Keep your personal exports and aliases in <code>~/.custom.zsh</code> and append <code>source ~/.custom.zsh</code> to <code>~/.zshrc</code>.">
+                            覆盖安装前，原有的 <code>~/.zshrc</code> 会自动备份到 <code>~/.zshrc.gcr-backup</code>。推荐将你自定义的 <code>export</code>、<code>alias</code> 整理进独立文件 <code>~/.custom.zsh</code>，再在 <code>~/.zshrc</code> 末尾加上 <code>source ~/.custom.zsh</code>，后续升级 GCR 互不干扰。
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary data-zh="支持 Windows 或 WSL 吗？" data-en="Is Windows or WSL supported?">支持 Windows 或 WSL 吗？</summary>
+                        <div class="faq-body" data-html data-zh="Windows 原生 PowerShell/CMD 暂不支持；但 <strong>WSL2 (Ubuntu / Debian)</strong> 完全支持，直接选择 <code>ubuntu</code> 目标一键安装即可享受完整体验。" data-en="Native Windows CMD/PowerShell is not supported, but <strong>WSL2 (Ubuntu / Debian)</strong> works out of the box using the standard <code>ubuntu</code> target.">
+                            Windows 原生 PowerShell/CMD 暂不支持；但 <strong>WSL2 (Ubuntu / Debian)</strong> 完全支持，直接选择 <code>ubuntu</code> 目标一键安装即可享受完整体验。
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary data-zh="GCR 这个名字有什么含义？" data-en="Does the name GCR have a special meaning?">GCR 这个名字有什么含义？</summary>
+                        <div class="faq-body" data-zh="项目创立时作者刚从微软离职，微软内部集群工具名为 GCR，叫着顺口便沿用了这个名字。" data-en="The project began right after the author left Microsoft, where an internal cluster tool was named GCR — it rolled off the tongue and stuck.">
+                            项目创立时作者刚从微软离职，微软内部集群工具名为 GCR，叫着顺口便沿用了这个名字。
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <strong style="color: var(--text);">GCR</strong> · <span data-zh="让你的 Shell 更加强大" data-en="Make your shell more powerful">让你的 Shell 更加强大</span>
+                <div style="margin-top: 4px; font-size: 13px;">© 2024–2026 Junbin Gao · Apache 2.0 License · MD1, 12 Science Drive 2, Singapore 117549</div>
+            </div>
+            <div class="footer-links">
+                <a href="https://github.com/gaojunbin/GCR" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://github.com/gaojunbin/GCR/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+                <a href="mailto:gao.junbin.cn@gmail.com">gao.junbin.cn@gmail.com</a>
+                <a href="data/manual.pdf" download>PDF (中)</a>
+                <a href="data/manual-en.pdf" download>PDF (EN)</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Config Template Modal -->
+    <div class="modal-backdrop" id="config-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-panel">
+            <div class="modal-head">
+                <h3 id="modal-title">Config</h3>
+                <button type="button" class="icon-btn" id="modal-close-btn" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-desc"></p>
+                <div class="mini-code"><pre style="margin:0;"><code id="modal-code"></code></pre></div>
+                <button type="button" class="copy-pill-btn" id="modal-copy-btn" data-zh="复制配置" data-en="Copy Config">复制配置</button>
+            </div>
+        </div>
     </div>
 
-    <style>
-
-        /* 定义动画 */
-        @keyframes slide-up {
-            0% {
-                transform: translateY(100%); /* 从header底部 */
-                opacity: 0; /* 初始透明 */
-            }
-            100% {
-                transform: translateY(0); /* 到达原位置 */
-                opacity: 1; /* 完全不透明 */
-            }
-        }
-
-        /* 为 h1 元素添加动画效果，初始不显示 */
-        .animated-title {
-            position: relative;
-            opacity: 0; /* 初始透明 */
-            transform: translateY(100%); /* 初始位置在页面底部 */
-            animation: slide-up 1s ease-out forwards; /* 1秒完成动画，保持最终状态 */
-            visibility: hidden; /* 初始隐藏 */
-        }
-
-        /* 当动画开始时，让 h1 元素可见 */
-        .animated-title.active {
-            visibility: visible; /* 动画开始时显示 */
-            animation: slide-up 1s ease-out forwards;
-        }
-
-        /* 可选：控制不同 h1 标签的动画延迟，避免同时出现 */
-        .animated-title:nth-child(1) {
-            animation-delay: 0.2s;
-        }
-        .animated-title:nth-child(2) {
-            animation-delay: 0.4s;
-        }
-        .animated-title:nth-child(3) {
-            animation-delay: 0.6s;
-        }
-        .animated-title:nth-child(4) {
-            animation-delay: 0.8s;
-        }
-
-        h1 {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        }
-
-        .apple-button {
-            padding: 12px 24px;
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            border-radius: 24px;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            font-size: 16px;
-            font-weight: 500;
-            color: #1d1d1f;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            display: inline-block;
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
-            letter-spacing: -0.01em;
-        }
-
-        .apple-button:hover {
-            background: rgba(0, 113, 227, 0.1);
-            border-color: rgba(0, 113, 227, 0.3);
-            color: #0071e3;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 20px rgba(0, 113, 227, 0.2);
-        }
-
-        .apple-button:active {
-            transform: translateY(0);
-            box-shadow: 0 2px 10px rgba(0, 113, 227, 0.3);
-        }
-    </style>
-
-</header>
-
-
-<nav>
-    <a onclick="showSection('home')" data-lang="zh" >首页</a>
-    <a onclick="showSection('home')" data-lang="en" style="display:none;">Home</a>
-
-    <a onclick="showSection('installation')" data-lang="zh" >安装</a>
-    <a onclick="showSection('installation')" data-lang="en" style="display:none;">Installation</a>
-
-    <a onclick="showSection('usage')" data-lang="zh" >使用说明</a>
-    <a onclick="showSection('usage')" data-lang="en" style="display:none;">Usage</a>
-
-    <a onclick="showSection('faq')" data-lang="zh" >常见问题</a>
-    <a onclick="showSection('faq')" data-lang="en" style="display:none;">FAQ</a>
-
-    <a onclick="showSection('contact')" data-lang="zh" >联系作者</a>
-    <a onclick="showSection('contact')" data-lang="en" style="display:none;">Contact</a>
-
-</nav>
-
-
-<main>
-    <!-- home-section-->
-    <section id="home" class="home-section">
-        <div class="content-wrapper">
-            <!-- 功能展示 -->
-            <div class="features">
-                <p data-lang="zh" id="typewriter-zh">GCR: 基于zsh的终端集成插件, 让你更自然地掌控终端！</h2>
-                <p data-lang="en" id="typewriter-en" style="display: none;"></h2>
-            </div>
-            
-            <!-- 演示视频区域 -->
-            <div class="video-demo">
-
-                <!-- 小圆点轮播导航 -->
-                <div class="dots">
-                    <span class="dot" onclick="currentSlide(1)"></span>
-                    <span class="dot" onclick="currentSlide(2)"></span>
-                    <span class="dot" onclick="currentSlide(3)"></span>
-                    <span class="dot" onclick="currentSlide(4)"></span>
-                    <span class="dot" onclick="currentSlide(5)"></span>
-                    <span class="dot" onclick="currentSlide(6)"></span>
-                    <span class="dot" onclick="currentSlide(7)"></span>
-                </div>
-                <div class="slider">
-                    <div class="slides">
-                        <div class="slide active" id="slide1">
-                            <p data-lang="zh">服务器登陆新范式！集成开源工具tssh，自定义多服务器的分组和智能登陆，更方便地管理你的服务器集群，不再需要记忆复杂的服务器地址和别名！</p>
-                            <p data-lang="en" style="display:none;">A new paradigm for server login! Integrate the open source tool tssh, customize multi-server grouping and intelligent login, and manage your server cluster more conveniently. You no longer need to remember complex server addresses and aliases!</p>
-                            <img src="data/tssh_login.gif" alt="Demo 1">
-                        </div>
-                        <div class="slide" id="slide2">
-                            <p data-lang="zh">终端键入新范式！自动提示和补全：基于zsh强大的生态，集成了自动提示和补全的开源工具，可以记忆你过去使用的终端命令并在你需要的时候给你提示，不再只基于开头匹配，不再区分大小写！</p>
-                            <p data-lang="en" style="display:none;">A new paradigm in terminal typing! Automatic prompts and completion: Based on the powerful ecology of zsh, an open source tool that integrates automatic prompts and completion can remember the terminal commands you used in the past and give you prompts when you need them. It is no longer just based on the beginning of the match. case sensitive!</p>
-                            <img src="data/complete.gif" alt="Demo 2">
-                        </div>
-                        <div class="slide" id="slide3">
-                            <p data-lang="zh">软件安装新范式！集成多个常用的软件安装包，让你在不同平台安装常用的开发工具时一键完成，无需顾虑太多，不再需要一步一步输入安装命令！</p>
-                            <p data-lang="en" style="display:none;">A new paradigm for software installation! Integrating multiple commonly used software installation packages allows you to install commonly used development tools on different platforms with one click. You don’t have to worry too much and you no longer need to enter installation commands step by step!</p>
-                            <img src="data/install.gif" alt="Demo 3">
-                        </div>
-                        <div class="slide" id="slide4">
-                            <p data-lang="zh">文件编辑新范式！让sublime text / vs code 的强大功能在终端随时可用，code命令可以直接调用本地sublime/vscode查看和编辑本地/远程文件，并自动同步，让每个人都精通vim的方式是取代vim！</p>
-                            <p data-lang="en" style="display:none;">A new paradigm for document editing! Let the powerful functions of sublime text vs code be available in the terminal at any time. The code command can directly call local sublime/vscode to view and edit local/remote files, and automatically synchronize them. The way to make everyone proficient in vim is to replace vim!</p>
-                            <img src="data/code.gif" alt="Demo 4">
-                        </div>
-                        <div class="slide" id="slide5">
-                            <p data-lang="zh">文件传输新范式！所见即所得，支持本地拖拽文件（夹）到终端直接完成上传，或在终端直接下载文件（夹）到本地，不再需要第三方软件和不定期卡死的VS Code!</p>
-                            <p data-lang="en" style="display:none;">A new paradigm in file transfer! What you see is what you get. It supports dragging files (folders) locally to the terminal to complete the upload directly, or downloading files (folders) directly from the terminal to the local area. No need for third-party software and VS Code that freezes occasionally!</p>
-                            <img src="data/file.gif" alt="Demo 5">
-                        </div>
-                        <div class="slide" id="slide6">
-                            <p data-lang="zh">文件删除新范式！del命令取代原生rm命令，删除前再也不用烦恼文件夹前忘记-r，无论是啥，del统统删除，什么，误删了文件怎么办？del自带回收站系统让你轻松找回误删文件！</p>
-                            <p data-lang="en" style="display:none;">A new paradigm in file deletion! The del command replaces the native rm command. You no longer have to worry about forgetting - r before deleting a folder. No matter what it is, del will delete it all. What, what should I do if I accidentally delete a file? del comes with a recycle bin system that allows you to easily retrieve accidentally deleted files!</p>
-                            <img src="data/del.gif" alt="Demo 6">
-                        </div>
-                        <div class="slide" id="slide7">
-                            <p data-lang="zh">...更多内容持续更新中...</p>
-                            <p data-lang="en" style="display:none;">... More content is continuously updated...</p>
-                            <!-- <img src="data/demo.gif" alt="Demo 7"> -->
-                        </div>
-                    </div>
-                </div>
-                
-            </div>
-            
-            <!-- "开始使用"按钮 -->
-            <div class="buttons">
-                <button onclick="showSection('installation')" data-lang="zh">开始使用</button>
-                <button onclick="showSection('installation')" data-lang="en" style="display:none;">Get Started</button>
-            </div>
-        </div>
-    </section>
-    
-    <!-- CSS 样式 -->
-    <style>
-        .home-section {
-            background: transparent;
-            padding: 60px 20px 120px;
-            color: #1d1d1f;
-            text-align: center;
-            position: relative;
-        }
-    
-        .home-section .content-wrapper {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 40px;
-        }
-    
-        .home-section h2 {
-            font-size: 56px;
-            font-weight: 700;
-            color: #1d1d1f;
-            margin-bottom: 24px;
-            letter-spacing: -0.02em;
-            line-height: 1.1;
-        }
-    
-        .home-section p {
-            font-size: 22px;
-            line-height: 1.5;
-            margin-bottom: 40px;
-            color: #86868b;
-            font-weight: 400;
-        }
-
-        .slides p {
-            font-size: 17px;
-            line-height: 1.5;
-            color: #86868b;
-            width: 85%;
-            margin: 0 auto 32px;
-            font-weight: 400;
-        }
-    
-        .features {
-            margin: 5%;
-        }
-    
-        .video-demo {
-            position: relative;
-            max-width: min(85%, 1200px);
-            margin: 40px auto;
-            overflow: hidden;
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-        }
-    
-        .slider {
-            position: relative;
-            width: 100%;
-        }
-    
-        .slides {
-            display: flex;
-            transition: transform 0.5s ease-in-out;
-        }
-    
-        .slide {
-            min-width: 100%;
-            transition: opacity 0.5s ease-in-out;
-        }
-    
-        .slide img {
-            width: 100%;
-            height: auto;
-            border-radius: 16px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-            transition: transform 0.3s ease;
-        }
-        .slide img:hover {
-            transform: scale(1.02);
-        }
-    
-        .dots {
-            text-align: center;
-            margin-bottom: 5%;
-        }
-    
-        .dots .dot {
-            cursor: pointer;
-            height: 8px;
-            width: 8px;
-            margin: 0 6px;
-            background-color: rgba(0, 0, 0, 0.2);
-            border-radius: 50%;
-            display: inline-block;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-    
-        .dots .dot:hover, .dots .dot.active {
-            background-color: #0071e3;
-            transform: scale(1.2);
-        }
-    
-        .buttons {
-            margin-top: 30px;
-            display: flex;
-            justify-content: center;
-        }
-    
-        .buttons button {
-            background: #0071e3;
-            color: white;
-            border: none;
-            padding: 16px 32px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-            border-radius: 24px;
-            box-shadow: 0 4px 20px rgba(0, 113, 227, 0.3);
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
-            letter-spacing: -0.01em;
-        }
-    
-        .buttons button:hover {
-            background: #005bb5;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 24px rgba(0, 113, 227, 0.4);
-        }
-        .buttons button:active {
-            transform: translateY(0);
-        }
-
-        /* 基础样式 */
-        .features h2 {
-            font-size: 48px;
-            font-weight: bold;
-            color: white;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        /* 隐藏文字起始状态 */
-        .typewriter-text {
-            opacity: 0;
-        }
-
-        /* 打字机效果 */
-        @keyframes typewriter {
-            0% {
-                opacity: 0;
-            }
-            100% {
-                opacity: 1;
-            }
-        }
-
-        @keyframes disappear {
-            0% {
-                opacity: 1;
-            }
-            100% {
-                opacity: 0;
-            }
-        }
-    </style>
-    
-    <!-- JavaScript 实现轮播效果 -->
-    <script>
-        let slideIndex = 1;
-        showSlides(slideIndex);
-    
-        function currentSlide(n) {
-            showSlides(slideIndex = n);
-        }
-    
-        function showSlides(n) {
-            const slides = document.querySelectorAll(".slide");
-            const dots = document.querySelectorAll(".dot");
-            
-            if (n > slides.length) {
-                slideIndex = 1;
-            }
-            if (n < 1) {
-                slideIndex = slides.length;
-            }
-
-            slides.forEach((slide, index) => {
-                if (index + 1 === slideIndex) {
-                    slide.style.opacity = '0'; // 先将当前 slide 设为透明
-                    slide.style.display = 'block'; // 确保它在布局中显示
-                    setTimeout(() => {
-                        slide.style.opacity = '1'; // 过渡效果将 opacity 从 0 变为 1
-                    }, 400); // 确保 display:block 后稍微延迟执行淡入动画
-                } else {
-                    slide.style.opacity = '0'; // 将其他 slide 设为透明
-                    setTimeout(() => {
-                        slide.style.display = 'none'; // 等淡出动画结束后隐藏
-                    }, 300); // 等待淡出动画完成（500ms 对应 CSS 中的 transition 时间）
-                }
-            });
-
-            dots.forEach((dot, index) => {
-                dot.classList.remove("active");
-                if (index + 1 === slideIndex) {
-                    dot.classList.add("active");
-                }
-            });
-        }
-
-        function typewriterEffect(elementId, text, interval, delayBeforeDisappear) {
-            const element = document.getElementById(elementId);
-            let index = 0;
-            element.textContent = ''; // 清空初始文本
-
-            function type() {
-                if (index < text.length) {
-                    element.textContent += text.charAt(index); // 逐个显示字符
-                    index++;
-                    setTimeout(type, interval); // 设置下一个字符的显示时间
-                } else {
-                    // 等待一段时间后让整行消失
-                    setTimeout(() => {
-                        element.style.animation = 'disappear 1s forwards'; // 文字消失动画
-                        setTimeout(() => {
-                            element.textContent = ''; // 重置文字
-                            element.style.animation = ''; // 重置动画
-                            index = 0; // 重置索引
-                            type(); // 再次开始打字效果
-                        }, 1000); // 文字消失动画时间后再重置
-                    }, delayBeforeDisappear);
-                }
-            }
-
-            type();
-        }
-
-        // 启动打字机效果
-        // document.addEventListener("DOMContentLoaded", function() {
-        //     typewriterEffect('typewriter-zh', 'GCR: 基于zsh的终端集成插件, 让你更自然地掌控终端！', 100, 2000); // 500ms 间隔显示字符，显示完后2秒消失
-        //     typewriterEffect('typewriter-en', 'GCR: Terminal integration plugin for zsh, allowing you to control the terminal more naturally!', 100, 2000); // 英文版可以选择不启动，或者使用按钮切换语言时触发
-        // });                                                 
-    </script>
-    
-
-    <!-- installation content -->
-    <section id="installation" class="installation-section">
-        <!-- 标题 -->
-        <h2 data-lang="zh">安装</h2>
-        <h2 data-lang="en" style="display: none;">Installation</h2>
-    
-        <!-- 一键式安装 -->
-        <div class="installation-method">
-            <h3 data-lang="zh">一键式安装(推荐)</h3>
-            <h3 data-lang="en" style="display: none;">One-click Installation</h3>
-            
-            <p data-lang="zh">通过以下命令可以快速安装GCR插件：</p>
-            <p data-lang="en" style="display: none;">Use the following command to quickly install the GCR plugin:</p>
-            
-            <!-- 代码段和复制按钮 -->
-            <div class="code-container" data-lang="zh">
-                <pre><code id="code-zh-1">curl -fsSL https://gcr.junbingao.com/install.sh | sh</code></pre>
-                <button class="copy-btn" id='copy-btn-code-zh-1' onclick="copyCode('code-zh-1')">复制</button>
-            </div>
-            <div class="code-container" data-lang="en" style="display: none;">
-                <pre><code id="code-en-1">curl -fsSL https://gcr.junbingao.com/install.sh | sh</code></pre>
-                <button class="copy-btn" id='copy-btn-code-en-1' onclick="copyCode('code-en-1')">copy</button>
-            </div>
-
-            <p data-lang="zh">安装器会列出支持的系统，用上下键或数字键选择对应的安装方式，回车确认。</p>
-            <p data-lang="en" style="display: none;">The installer lists the supported systems. Pick one with the arrow keys or the number keys and press enter.</p>
-
-            <p data-lang="zh">目前一键安装支持的操作系统有：Ubuntu, MacOS, NUS HPC, NUS Medicine HPC, NSCC Singapore. 理论上一切支持zsh的操作系统（目前市面上大多数操作系统应该都支持）均可以支持GCR，但是部分操作系统安装zsh的方式略有不同，且某些安装方式需要root权限，不同权限的用户安装方式也会略有不同。 一键脚本在未来会尽可能支持更多操作系统，若在安装过程中遇到问题，可先自行安装zsh，并设置zsh为默认shell，然后再按照脚本内容自行安装GCR即可。</p>
-            <p data-lang="en" style="display: none;">The operating systems currently supported by one-click installation include: Ubuntu, Mac OS, NUS HPC, NUS Medicine HPC, NSCC Singapore. In theory, all operating systems that support zsh (most operating systems currently on the market should support it) can support GCR. However, some operating systems have slightly different ways of installing zsh, and some installation methods require root permissions. The installation methods of users with different permissions will also be slightly different. The one-click script will support as many operating systems as possible in the future. If you encounter problems during the installation process, you can first install zsh yourself, set zsh as the default shell, and then install GCR yourself according to the script content.</p>
-
-            <p data-lang="zh">由于windows与类unix操作系统底层命令差异较大，短期内不考虑支持。</p>
-            <p data-lang="en" style="display: none;">Since the underlying commands of Windows and Unix-like operating systems are quite different, support will not be considered in the short term.</p>
-
-            <p data-lang="zh">若您原先较为依赖bashrc / bash_profile的配置，请自行移植需要的配置到zshrc。 继续阅读分步安装有助于你更好的理解如何移植。</p>
-            <p data-lang="en" style="display: none;">If you originally relied on bashrc bash_profile configuration, please transplant the required configuration to zshrc yourself. Continue reading for a step-by-step installation to help you better understand how to migrate.</p>
-        </div>
-    
-        <!-- 分步手动安装 -->
-        <div class="installation-method">
-            <h3 data-lang="zh">分步手动安装</h3>
-            <h3 data-lang="en" style="display: none;">Step-by-step Manual Installation</h3>
-    
-            <p data-lang="zh">如果您想手动安装，请按以下步骤操作：</p>
-            <p data-lang="en" style="display: none;">If you prefer to install manually, please follow these steps:</p>
-            
-            <ol data-lang="zh">
-                <li>下载GCR插件代码</li>
-                    <!-- 代码段和复制按钮 -->
-                    <div class="code-container">
-                        <pre><code id="code-zh-2">git clone https://github.com/gaojunbin/GCR.git</code></pre>
-                        <button class="copy-btn" id='copy-btn-code-zh-2' onclick="copyCode('code-zh-2')">复制</button>
-                    </div>
-    
-                <li>自行安装zsh</li>
-                    <pre><code>
-sudo apt-get install zsh # Ubuntu
-sudo yum install zsh # CentOS
-brew install zsh # MacOS (Homebrew)
-                    </code></pre>
-                    <p>MacOS市面上大多数系统已经默认预装zsh且作为预设shell (MAC YYDS)， 若需要升级zsh版本，可通过Homebrew包管理器，由于MAC经历了x86到arm架构的变化，Homebrew的安装也有细微的改变，官方目前有较为完整的解决方案，可参考<a href="https://brew.sh">Homebrew官网</a>。安装完毕后即可使用Homebrew安装/更新zsh，请注意环境路径，使得系统zsh可以找到并使用你预期路径下的zsh。</p>
-
-                    <p>对于其他操作系统，如果是服务器端无法使用一键脚本成功安装，请先确认服务器是否预安装了较新版zsh（部分较老版本的ubuntu等系统预装zsh太旧无法支持完整功能），若需要重新安装zsh，可按照对应系统自行安装。请注意，默认情况下安装zsh需要root权限，如果你所使用的账号没有root权限，你可以从<a href="https://www.zsh.org">zsh官方</a>下载源代码并自行编译安装（一键脚本中HPC， NSCC等就是采用了这样的解决方案），但是自行编译安装会因为操作系统等因素遇到各种不一样的问题，请关注官方仓库寻求解决方案。<a href="https://github.com/ohmyzsh/ohmyzsh/wiki/Installing-ZSH">oh-my-zsh</a>提供了一些安装指导，供参考。</p>
-                
-                <li>安装GCR</li>
-                <p>GCR基于开源工具oh-my-zsh,但是修改了部分内容，如果您之前已经在使用oh-my-zsh，请先卸载oh-my-zsh并清理原始文件，防止与GCR冲突。</p>
-
-                <p>1) 检查GCR下载的目录以及$HOME下是否有足够的磁盘空间 （GCR不需要很大的空间，但请留出>5GB存储防止意外）</p>
-
-                <p>2) 检查zsh是否正常安装以及版本是否较新 (> 5.0)</p>
-                <div class="code-container">
-                    <pre><code id="code-3">zsh --version</code></pre>
-                    <button class="copy-btn" id='copy-btn-code-zh-3' onclick="copyCode('code-zh-3')">复制</button>
-                </div>
-
-                <p>3) 设置zsh默认shell (有root权限)</p>
-                <div class="code-container">
-                    <pre><code id="code-zh-4">sudo chsh -s $(which zsh) $(whoami) # 如果你有root权限</code></pre>
-                    <button class="copy-btn" id='copy-btn-code-zh-4' onclick="copyCode('code-zh-4')">复制</button>
-                </div>
-               
-
-                <p>3') 设置zsh默认shell (没有root权限)</p>
-                <div class="code-container">
-                    <pre><code id="code-zh-5"># 添加下面的代码到你的默认shell配置下，以bash为例，你可以添加到～/.bashrc或者~/.bash_profile下, $path/to/zsh是你zsh安装的路径
-
-[ -f $path/to/zsh ] && exec $path/to/zsh -l</code></pre>
-                    <button class="copy-btn" id='copy-btn-code-zh-5' onclick="copyCode('code-zh-5')">复制</button>
-                </div>
-                
-                <p>4) 进入GCR文件夹并拷贝GCR依赖文件</p>
-                <div class="code-container">
-                    <pre><code id="code-zh-6">cp .ohmyshell ~/
-cp .ohmytool ~/
-cp .ohmyzsh ~/
-cp .p9k.zsh ~/
-cp .ohmyprint ~/
-cp -r oh-my-zsh ~/.oh-my-zsh</code></pre>
-                    <button class="copy-btn" id='copy-btn-code-zh-6' onclick="copyCode('code-zh-6')">复制</button>
-                </div>
-                
-
-                <p>5) 生成GCR配置文件 .zshrc 到$HOME目录下</p>
-                <div class="code-container">
-                    <pre><code id="code-zh-7"># [ Added By GCR ]
-SHOW_GCR_INFO=false
-CHECK_GCR_UPDATE=true
-source ~/.ohmyshell
-# [ Added By GCR ]</code></pre>
-                    <button class="copy-btn" id='copy-btn-code-zh-7' onclick="copyCode('code-zh-7')">复制</button>
-                </div>
-                
-
-                <p>6) 迁移原shell中有用的部分</p>
-                <p>迁移原shell中有用的部分到新的文件，并在.zshrc中source该文件，也可以直接迁移到.zshrc中，但是建议不要直接写在主文件中</p>
-                
-                <p>7) 至此，你的GCR安装完毕！</p>
-                
-            </ol>
-    
-            <ol data-lang="en" style="display: none;">
-                <li>Download the GCR code</li>
-                    <!-- 代码段和复制按钮 -->
-                    <div class="code-container">
-                        <pre><code id="code-en-2">git clone https://github.com/gaojunbin/GCR.git</code></pre>
-                        <button class="copy-btn" id='copy-btn-code-en-2' onclick="copyCode('code-en-2')">copy</button>
-                    </div>
-    
-                <li>Install zsh yourself</li>
-                    <pre><code>
-sudo apt-get install zsh # Ubuntu
-sudo yum install zsh # CentOS
-brew install zsh # MacOS (Homebrew)
-                    </code></pre>
-                    <p>Most systems on the MacOS market have zsh pre-installed as a default shell (MAC YYDS), if you need to upgrade the zsh version, you can use the Homebrew package manager, due to the MAC has gone through a change from x86 to arm architecture, the Homebrew installation has also changed slightly, the official has a more complete solution, can refer to the<a href="https://brew.sh">Homebrew</a>.After the installation is complete, you can use homebrew to install/update zsh. Please pay attention to the environment path so that the system zsh can find and use zsh in your expected path.</p>
-
-                    <p>For other operating systems, if the server cannot be successfully installed using a one-click script, please first confirm whether the server has a newer version of zsh pre-installed (some older versions of ubuntu and other systems have pre-installed zsh that is too old to support full functionality). If necessary Reinstall zsh, you can install it yourself according to the corresponding system. Please note that installing zsh requires root permissions by default. If the account you are using does not have root permissions, you can download the source codes from <a href="https://www.zsh.org">zsh</a> and compile and install it by yourself (HPC, NSCC, etc. in one-click scripts use this solution). However, compiling and installing by yourself will encounter various problems due to operating system and other factors. Please pay attention to the official warehouse for solutions.<a href="https://github.com/ohmyzsh/ohmyzsh/wiki/Installing-ZSH">oh-my-zsh</a> provide some installation instructions for reference.</p>
-                
-                <li>Install GCR</li>
-                <p>GCR is based on the open source tool oh-my-zsh, but some contents have been modified. If you have been using oh-my-zsh before, please uninstall oh-my-zsh first and clean the original files to prevent conflicts with GCR.</p>
-
-                <p>1) Check whether there is enough disk space in the directory where GCR is downloaded and $HOME (GCR does not require a large space, but please set aside >5 GB storage to prevent accidents)</p>
-
-                <p>2) Check whether zsh is installed normally and whether the version is newer (> 5.0)</p>
-                <div class="code-container">
-                    <pre><code id="code-en-3">zsh --version</code></pre>
-                    <button class="copy-btn" id='copy-btn-code-en-3' onclick="copyCode('code-en-3')">copy</button>
-                </div>
-
-                <p>3) Set zsh default shell (with root permissions)</p>
-                <div class="code-container">
-                    <pre><code id="code-en-4">sudo chsh -s $(which zsh) $(whoami) # If you have the root permission</code></pre>
-                    <button class="copy-btn" id='copy-btn-code-en-4' onclick="copyCode('code-en-4')">copy</button>
-                </div>
-               
-
-                <p>3') Set zsh default shell (without root permissions)</p>
-                <div class="code-container">
-                    <pre><code id="code-en-5"># Add the following code to your default shell configuration. Taking bash as an example, you can add it to ~/.bashrc or ~/.bash_profile. $path/to/zsh is the path to your zsh installation.
-
-[ -f $path/to/zsh ] && exec $path/to/zsh -l</code></pre>
-                    <button class="copy-btn" id='copy-btn-code-en-5' onclick="copyCode('code-en-5')">copy</button>
-                </div>
-                
-                <p>4) Enter the gcr folder and copy the gcr dependency files</p>
-                <div class="code-container">
-                    <pre><code id="code-en-6">cp .ohmyshell ~/
-cp .ohmytool ~/
-cp .ohmyzsh ~/
-cp .p9k.zsh ~/
-cp .ohmyprint ~/
-cp -r oh-my-zsh ~/.oh-my-zsh</code></pre>
-                    <button class="copy-btn" id='copy-btn-code-en-6' onclick="copyCode('code-en-6')">copy</button>
-                </div>
-                
-
-                <p>5) Generate the GCR configuration file .zshrc to the $HOME directory</p>
-                <div class="code-container">
-                    <pre><code id="code-en-7"># [ Added By GCR ]
-SHOW_GCR_INFO=false
-CHECK_GCR_UPDATE=true
-source ~/.ohmyshell
-# [ Added By GCR ]</code></pre>
-                    <button class="copy-btn" id='copy-btn-code-en-7' onclick="copyCode('code-en-7')">copy</button>
-                </div>
-                
-
-                <p>6) Migrate useful parts of the original shell</p>
-                <p>Migrate useful parts of the original shell to a new file and source the file in .zshrc. You can also migrate it directly to .zshrc, but it is recommended not to write it directly in the main file.</p>
-                
-                <p>7) At this point, your gcr is installed!</p>
-            </ol>
-        </div>
-    </section>
-
-    <style>
-        .installation-section {
-            padding: 60px 20px 120px;
-            max-width: 1000px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 24px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-            margin-top: 40px;
-            margin-bottom: 40px;
-        }
-
-        .installation-method {
-            margin-bottom: 40px;
-        }
-        .installation-section h2 {
-            text-align: center;
-            font-size: 48px;
-            font-weight: 700;
-            color: #1d1d1f;
-            margin-bottom: 32px;
-            letter-spacing: -0.02em;
-        }
-
-        h3 {
-            font-size: 28px;
-            color: #1d1d1f;
-            margin-bottom: 16px;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-        }
-
-        pre {
-            background-color: #f4f4f4;
-            padding: 10px;
-            border-radius: 5px;
-            overflow-x: auto;
-            margin: 10px 0;
-        }
-
-        code {
-            font-family: 'Courier New', Courier, monospace;
-            color: #d63384;
-            font-size: 16px;
-        }
-
-        .code-container {
-            position: relative;
-            margin: 20px 0;
-            background: rgba(255, 255, 255, 0.8);
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
-        }
-
-        pre {
-            background-color: rgba(248, 248, 248, 0.8);
-            padding: 20px;
-            border-radius: 0;
-            overflow-x: auto;
-            margin: 0;
-            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
-            font-size: 15px;
-            line-height: 1.4;
-        }
-
-        .copy-btn {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            background: #0071e3;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            cursor: pointer;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 500;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
-        }
-
-        .copy-btn:hover {
-            background: #005bb5;
-            transform: translateY(-1px);
-            box-shadow: 0 2px 10px rgba(0, 113, 227, 0.3);
-        }       
-    </style>
-
-    <script>
-        function copyCode(codeId) {
-            const codeElement = document.getElementById(codeId);
-            const textToCopy = codeElement.innerText;
-
-            // 创建一个临时的输入框来复制文本
-            const tempTextArea = document.createElement('textarea');
-            tempTextArea.value = textToCopy;
-            document.body.appendChild(tempTextArea);
-
-            // 选择并复制文本
-            tempTextArea.select();
-            document.execCommand('copy');
-
-            // 复制成功后，移除临时输入框
-            document.body.removeChild(tempTextArea);
-
-            const copyButton = document.getElementById(`copy-btn-${codeId}`);
-            if (copyButton.innerText === '复制') {
-                copyButton.innerText = '已复制';
-            }
-            if (copyButton.innerText === 'copy') {
-                copyButton.innerText = 'copied';
-            }
-            
-            // 2秒后恢复按钮文本
-            setTimeout(() => {
-                if (copyButton.innerText === '已复制') {
-                    copyButton.innerText = '复制';
-                }
-                if (copyButton.innerText === 'copied') {
-                    copyButton.innerText = 'copy';
-                }
-            }, 2000);
-        }
-    </script>
-
-
-
-    <section id="usage">
-        <!-- 页面头部 -->
-        <div class="usage-header">
-            <h2 data-lang="zh">使用说明</h2>
-            <h2 data-lang="en" style="display: none;">Usage Guide</h2>
-            <p class="usage-subtitle" data-lang="zh">强大功能，极致体验</p>
-            <p class="usage-subtitle" data-lang="en" style="display: none;">Powerful Features, Ultimate Experience</p>
-            <a href="data/manual.pdf" download class="download-btn" data-lang="zh">
-                <i class="fas fa-download"></i>
-                下载完整手册
-            </a>
-            <a href="data/manual-en.pdf" download class="download-btn" data-lang="en" style="display: none;">
-                <i class="fas fa-download"></i>
-                Download Manual
-            </a>
-        </div>
-
-        <!-- 功能推荐卡片区域 -->
-        <div class="features-grid">
-            <div class="feature-category">
-                <h3 data-lang="zh">🌟 推荐必装</h3>
-                <h3 data-lang="en" style="display: none;">🌟 Recommended</h3>
-                
-                <div class="feature-cards">
-                    <div class="feature-card highlight">
-                        <div class="card-icon">🔥</div>
-                        <h4 data-lang="zh">Tssh & trzsz</h4>
-                        <h4 data-lang="en" style="display: none;">Tssh & trzsz</h4>
-                        <p data-lang="zh">SSH 登录和终端文件传输</p>
-                        <p data-lang="en" style="display: none;">SSH Login and terminal file transfer</p>
-                        <div class="card-tech">
-                            <span class="tech-tag">SSH</span>
-                            <span class="tech-tag">文件传输</span>
-                        </div>
-                    </div>
-                    
-                    <div class="feature-card highlight">
-                        <div class="card-icon">⚡</div>
-                        <h4 data-lang="zh">Autojump</h4>
-                        <h4 data-lang="en" style="display: none;">Autojump</h4>
-                        <p data-lang="zh">快速目录跳转</p>
-                        <p data-lang="en" style="display: none;">Quick directory jump</p>
-                        <div class="card-tech">
-                            <span class="tech-tag">导航</span>
-                            <span class="tech-tag">效率</span>
-                        </div>
-                    </div>
-                    
-                    <div class="feature-card highlight">
-                        <div class="card-icon">🛡️</div>
-                        <h4 data-lang="zh">Saferm</h4>
-                        <h4 data-lang="en" style="display: none;">Saferm</h4>
-                        <p data-lang="zh">安全删除文件/文件夹</p>
-                        <p data-lang="en" style="display: none;">Safe delete file/folder</p>
-                        <div class="card-tech">
-                            <span class="tech-tag">安全</span>
-                            <span class="tech-tag">回收站</span>
-                        </div>
-                    </div>
-                    
-                    <div class="feature-card highlight">
-                        <div class="card-icon">💻</div>
-                        <h4 data-lang="zh">Code</h4>
-                        <h4 data-lang="en" style="display: none;">Code</h4>
-                        <p data-lang="zh">终端编辑器</p>
-                        <p data-lang="en" style="display: none;">Terminal editor</p>
-                        <div class="card-tech">
-                            <span class="tech-tag">编辑</span>
-                            <span class="tech-tag">IDE</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- 用户指南导航 -->
-            <div class="guide-navigation">
-                <h3 data-lang="zh">📋 用户指南</h3>
-                <h3 data-lang="en" style="display: none;">📋 User Guide</h3>
-                
-                <div class="nav-cards">
-                    <div class="nav-card">
-                        <div class="nav-number">01</div>
-                        <div class="nav-content">
-                            <h5 data-lang="zh">首次使用</h5>
-                            <h5 data-lang="en" style="display: none;">First time use</h5>
-                            <p data-lang="zh">快速上手指南</p>
-                            <p data-lang="en" style="display: none;">Quick start guide</p>
-                        </div>
-                        <div class="nav-arrow">→</div>
-                    </div>
-                    
-                    <div class="nav-card">
-                        <div class="nav-number">02</div>
-                        <div class="nav-content">
-                            <h5 data-lang="zh">GCR 逻辑</h5>
-                            <h5 data-lang="en" style="display: none;">The Logic of GCR</h5>
-                            <p data-lang="zh">理解核心概念</p>
-                            <p data-lang="en" style="display: none;">Understand core concepts</p>
-                        </div>
-                        <div class="nav-arrow">→</div>
-                    </div>
-                    
-                    <div class="nav-card">
-                        <div class="nav-number">03</div>
-                        <div class="nav-content">
-                            <h5 data-lang="zh">功能概览</h5>
-                            <h5 data-lang="en" style="display: none;">Overview of functions</h5>
-                            <p data-lang="zh">全面功能介绍</p>
-                            <p data-lang="en" style="display: none;">Complete feature introduction</p>
-                        </div>
-                        <div class="nav-arrow">→</div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- 附录入口 -->
-            <div class="appendix-section">
-                <div class="appendix-card">
-                    <div class="appendix-icon">📚</div>
-                    <div class="appendix-content">
-                        <h4 data-lang="zh">附录（全部功能）</h4>
-                        <h4 data-lang="en" style="display: none;">Appendix (All Functions)</h4>
-                        <p data-lang="zh">详细功能参考手册</p>
-                        <p data-lang="en" style="display: none;">Detailed function reference manual</p>
-                    </div>
-                    <button class="explore-btn" data-lang="zh">
-                        探索详情 <i class="fas fa-arrow-right"></i>
-                    </button>
-                    <button class="explore-btn" data-lang="en" style="display: none;">
-                        Explore <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div data-lang="zh" id="markdown-content" style="display: none;">加载中...</div>
-        <div data-lang="en" style="display: none;" id="markdown-content-en">Loading...</div>
-
-        <script>
-            // Markdown 文件的路径
-            let markdownFile = 'data/manual.md';  // 替换为你的Markdown文件路径
-            let markdownFileen = 'data/manual-en.md';  // 替换为你的Markdown文件路径
-            
-
-            // 使用 Fetch API 加载 Markdown 文件
-            fetch(markdownFile)
-                .then(response => response.text())  // 读取文件内容为文本
-                .then(markdown => {
-                    // 检测 [TOC] 并在解析前替换为占位符 <div id="toc"></div>
-                    const tocPlaceholder = '<div data-lang="zh" id="toc"></div>';
-                    const markdownWithToc = markdown.replace(/\[TOC\]/i, tocPlaceholder);
-
-                    // 使用 marked.js 将 Markdown 转换为 HTML
-                    const htmlContent = marked.parse(markdownWithToc);
-                    
-                    // 将 HTML 插入到指定的 div 中
-                    document.getElementById('markdown-content').innerHTML = htmlContent;
-                    
-                    // 调用生成目录的函数
-                    generateTOC();
-                })
-                .catch(error => {
-                    console.error('加载 Markdown 文件出错:', error);
-                    document.getElementById('markdown-content').innerHTML = '无法加载 Markdown 文件。';
-                });
-
-
-            // 生成 TOC 的函数
-            function generateTOC() {
-                const toc = document.querySelector('#toc');
-                if (!toc) return; // 如果没有 TOC 占位符，直接返回
-                
-                const tocList = document.createElement('ul');
-                const headings = document.querySelectorAll('#markdown-content h1, #markdown-content h2, #markdown-content h3, #markdown-content h4');
-                
-                headings.forEach(heading => {
-                    const id = heading.getAttribute('id');
-                    if (!id) {
-                        const text = heading.textContent.toLowerCase().replace(/\s+/g, '-');
-                        heading.setAttribute('id', text); // 如果没有 id，则自动生成
-                    }
-
-                    const text = heading.textContent;
-                    const tagName = heading.tagName.toLowerCase();
-                    
-                    // 创建目录项
-                    const li = document.createElement('li');
-                    li.style.marginLeft = (parseInt(tagName.replace('h', '')) - 1) * 20 + 'px'; // 根据标题级别调整缩进
-                    
-                    const a = document.createElement('a');
-                    a.href = `#${heading.getAttribute('id')}`;
-                    a.textContent = text;
-                    
-                    li.appendChild(a);
-                    tocList.appendChild(li);
-                });
-
-                toc.appendChild(tocList); // 将目录插入到 TOC 占位符中
-            }
-
-            // 使用 Fetch API 加载 Markdown 文件
-            fetch(markdownFileen)
-                .then(response => response.text())  // 读取文件内容为文本
-                .then(markdown => {
-                    // 检测 [TOC] 并在解析前替换为占位符 <div id="toc"></div>
-                    const tocPlaceholder = '<div data-lang="en" style="display: none;" id="tocen"></div>';
-                    const markdownWithToc = markdown.replace(/\[TOC\]/i, tocPlaceholder);
-
-                    // 使用 marked.js 将 Markdown 转换为 HTML
-                    const htmlContent = marked.parse(markdownWithToc);
-                    
-                    // 将 HTML 插入到指定的 div 中
-                    document.getElementById('markdown-content-en').innerHTML = htmlContent;
-                    
-                    // 调用生成目录的函数
-                    generateTOCen();
-                })
-                .catch(error => {
-                    console.error('加载 Markdown 文件出错:', error);
-                    document.getElementById('markdown-content-en').innerHTML = '无法加载 Markdown 文件。';
-                });
-
-
-            // 生成 TOC 的函数
-            function generateTOCen() {
-                const toc = document.querySelector('#tocen');
-                if (!toc) return; // 如果没有 TOC 占位符，直接返回
-                
-                const tocList = document.createElement('ul');
-                const headings = document.querySelectorAll('#markdown-content-en h1, #markdown-content-en h2, #markdown-content-en h3, #markdown-content-en h4');
-                
-                headings.forEach(heading => {
-                    const id = heading.getAttribute('id');
-                    if (!id) {
-                        const text = heading.textContent.toLowerCase().replace(/\s+/g, '-');
-                        heading.setAttribute('id', text); // 如果没有 id，则自动生成
-                    }
-
-                    const text = heading.textContent;
-                    const tagName = heading.tagName.toLowerCase();
-                    
-                    // 创建目录项
-                    const li = document.createElement('li');
-                    li.style.marginLeft = (parseInt(tagName.replace('h', '')) - 1) * 20 + 'px'; // 根据标题级别调整缩进
-                    
-                    const a = document.createElement('a');
-                    a.href = `#${heading.getAttribute('id')}`;
-                    a.textContent = text;
-                    
-                    li.appendChild(a);
-                    tocList.appendChild(li);
-                });
-
-                toc.appendChild(tocList); // 将目录插入到 TOC 占位符中
-            }
-
-        </script>
-
-    </section>
-
-    <style>
-        #usage {
-            padding: 0;
-            background: transparent;
-            width: 95%;
-            max-width: 1400px;
-            margin: 40px auto;
-        }
-
-        .usage-header {
-            text-align: center;
-            margin-bottom: 60px;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(245, 245, 247, 0.8) 100%);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 40px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-        }
-        
-        .usage-header h2 {
-            font-size: 56px;
-            font-weight: 800;
-            color: #1d1d1f;
-            margin: 0 0 16px;
-            letter-spacing: -0.03em;
-            background: linear-gradient(135deg, #1d1d1f 0%, #0071e3 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .usage-subtitle {
-            font-size: 20px;
-            color: #86868b;
-            margin: 16px 0 0;
-            font-weight: 400;
-        }
-
-        /* 科技风格样式 */
-        .download-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, #0071e3 0%, #005bb5 100%);
-            color: white;
-            text-decoration: none;
-            padding: 14px 28px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 16px;
-            box-shadow: 0 4px 20px rgba(0, 113, 227, 0.3);
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            margin-top: 24px;
-        }
-        
-        .download-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0, 113, 227, 0.4);
-            text-decoration: none;
-        }
-        
-        .features-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 60px;
-            margin-top: 40px;
-        }
-        
-        .feature-category h3,
-        .guide-navigation h3 {
-            font-size: 32px;
-            font-weight: 700;
-            color: #1d1d1f;
-            margin-bottom: 32px;
-            letter-spacing: -0.02em;
-        }
-        
-        .feature-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            margin-bottom: 40px;
-        }
-        
-        .feature-card {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 20px;
-            padding: 32px 24px;
-            text-align: center;
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, #0071e3, #00d4aa, #ff9500);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-            border-color: rgba(0, 113, 227, 0.3);
-        }
-        
-        .feature-card:hover::before {
-            opacity: 1;
-        }
-        
-        .card-icon {
-            font-size: 48px;
-            margin-bottom: 16px;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
-        }
-        
-        .feature-card h4 {
-            font-size: 22px;
-            font-weight: 700;
-            color: #1d1d1f;
-            margin: 0 0 8px;
-            letter-spacing: -0.01em;
-        }
-        
-        .feature-card p {
-            font-size: 16px;
-            color: #86868b;
-            margin: 0 0 16px;
-            line-height: 1.4;
-        }
-        
-        .card-tech {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        
-        .tech-tag {
-            background: linear-gradient(135deg, rgba(0, 113, 227, 0.1) 0%, rgba(0, 212, 170, 0.1) 100%);
-            color: #0071e3;
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 500;
-            border: 1px solid rgba(0, 113, 227, 0.2);
-        }
-        
-        .nav-cards {
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-        
-        .nav-card {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 16px;
-            padding: 24px;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            cursor: pointer;
-        }
-        
-        .nav-card:hover {
-            transform: translateX(8px);
-            background: rgba(255, 255, 255, 0.9);
-            box-shadow: 0 8px 32px rgba(0, 113, 227, 0.15);
-            border-color: rgba(0, 113, 227, 0.3);
-        }
-        
-        .nav-number {
-            background: linear-gradient(135deg, #0071e3 0%, #005bb5 100%);
-            color: white;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 16px;
-            flex-shrink: 0;
-        }
-        
-        .nav-content {
-            flex: 1;
-        }
-        
-        .nav-content h5 {
-            font-size: 20px;
-            font-weight: 600;
-            color: #1d1d1f;
-            margin: 0 0 4px;
-            letter-spacing: -0.01em;
-        }
-        
-        .nav-content p {
-            font-size: 14px;
-            color: #86868b;
-            margin: 0;
-        }
-        
-        .nav-arrow {
-            font-size: 20px;
-            color: #86868b;
-            transition: transform 0.3s ease;
-        }
-        
-        .nav-card:hover .nav-arrow {
-            transform: translateX(4px);
-            color: #0071e3;
-        }
-        
-        .appendix-section {
-            margin-top: 40px;
-        }
-        
-        .appendix-card {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(245, 245, 247, 0.8) 100%);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 24px;
-            padding: 40px;
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .appendix-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(0, 113, 227, 0.05) 0%, rgba(0, 212, 170, 0.05) 100%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .appendix-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 48px rgba(0, 113, 227, 0.2);
-            border-color: rgba(0, 113, 227, 0.3);
-        }
-        
-        .appendix-card:hover::before {
-            opacity: 1;
-        }
-        
-        .appendix-icon {
-            font-size: 64px;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
-            flex-shrink: 0;
-        }
-        
-        .appendix-content {
-            flex: 1;
-        }
-        
-        .appendix-content h4 {
-            font-size: 28px;
-            font-weight: 700;
-            color: #1d1d1f;
-            margin: 0 0 8px;
-            letter-spacing: -0.02em;
-        }
-        
-        .appendix-content p {
-            font-size: 16px;
-            color: #86868b;
-            margin: 0;
-        }
-        
-        .explore-btn {
-            background: linear-gradient(135deg, #0071e3 0%, #005bb5 100%);
-            color: white;
-            border: none;
-            padding: 16px 24px;
-            border-radius: 50px;
-            font-weight: 600;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-shrink: 0;
-            z-index: 1;
-            position: relative;
-        }
-        
-        .explore-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0, 113, 227, 0.4);
-        }
-        
-        /* 响应式设计 */
-        @media (max-width: 768px) {
-            .usage-header {
-                padding: 30px 20px;
-            }
-            
-            .feature-cards {
-                grid-template-columns: 1fr;
-            }
-            
-            .appendix-card {
-                flex-direction: column;
-                text-align: center;
-                padding: 30px 20px;
-            }
-            
-            .appendix-icon {
-                font-size: 48px;
-            }
-        }
-        
-        #markdown-content {
-            border: 1px solid rgba(0, 0, 0, 0.1);
-            padding: 40px;
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 20px;
-            margin-top: 40px;
-        }
-
-        #markdown-content table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-        #markdown-content table, th, td {
-            border: 1px solid #ddd;
-        }
-        #markdown-content th, td {
-            padding: 8px;
-            text-align: left;
-        }
-        #markdown-content th {
-            background-color: #f2f2f2;
-        }
-        #toc {
-            margin-bottom: 20px;
-        }
-        #toc ul {
-            list-style-type: none;
-            padding-left: 0;
-        }
-        #toc a {
-            text-decoration: none;
-            color: #007BFF;
-        }
-        #toc a:hover {
-            text-decoration: underline;
-        }
-        h1, h2, h3, h4 {
-            scroll-margin-top: 100px; /* 确保点击锚点时不会被遮挡 */
-        }
-
-    </style>
-    <section id="customization">
-        <h2>Customization</h2>
-        <p data-lang="zh"></p>
-        <p data-lang="en" style="display:none;"></p>
-    </section>
-
-    <section id="faq">
-        <h2 data-lang="zh">常见问题 (FAQ)</h2>
-        <h2 data-lang="en" style="display: none;">Frequently Asked Questions (FAQ)</h2>
-    
-        <!-- 问题列表 -->
-
-        <div class="faq-item">
-            <h3 data-lang="zh">问题 1：GCR 这个名字是否有特殊的含义？</h3>
-            <h3 data-lang="en" style="display: none;">Question 1: Does the name has special meaning?</h3>
-            <p data-lang="zh">项目建立时刚从微软离职，微软的集群使用中有名为GCR的工具，叫着顺口遂取名为GCR。</p>
-            <p data-lang="en" style="display: none;">No.</p>
-        </div>
-
-        <div class="faq-item">
-            <h3 data-lang="zh">问题 2：如何安装 GCR 插件？</h3>
-            <h3 data-lang="en" style="display: none;">Question 2: How to install the GCR plugin?</h3>
-            <p data-lang="zh">您可以通过一键式安装命令来快速安装，或按照手动步骤操作。</p>
-            <p data-lang="en" style="display: none;">You can install it using the one-click installation command or follow the manual steps.</p>
-        </div>
-    
-        <div class="faq-item">
-            <h3 data-lang="zh">问题 3：如何自定义 GCR 插件配置？</h3>
-            <h3 data-lang="en" style="display: none;">Question 3: How to customize GCR plugin configurations?</h3>
-            <p data-lang="zh">GCR 插件支持丰富的自定义功能，您可以通过编辑配置文件进行个性化设置。</p>
-            <p data-lang="en" style="display: none;">GCR supports extensive customization options, and you can personalize it by editing the configuration file.</p>
-        </div>
-    
-    </section>
-
-    <style>
-        #faq {
-            padding: 60px 40px;
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 24px;
-            margin: 40px auto;
-            max-width: 1000px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-        }
-
-        #faq h2 {
-            font-size: 48px;
-            font-weight: 700;
-            margin-bottom: 32px;
-            color: #1d1d1f;
-            text-align: center;
-            letter-spacing: -0.02em;
-        }
-
-        .faq-item {
-            margin-bottom: 20px;
-        }
-
-        .faq-item h3 {
-            font-size: 24px;
-            font-weight: 600;
-            color: #1d1d1f;
-            margin-bottom: 12px;
-            letter-spacing: -0.01em;
-        }
-
-        .faq-item p {
-            font-size: 17px;
-            color: #86868b;
-            margin-left: 24px;
-            line-height: 1.5;
-            font-weight: 400;
-        }
-    </style>
-
-    <section id="contact">
-
-        <!-- 联系信息 -->
-        <div class="contact-info">
-            <h2 data-lang="zh">联系我们</h2>
-            <h2 data-lang="en" style="display: none;">Contact</h2>
-
-            <p data-lang="zh">您可以通过以下方式反馈你的意见和建议：</p>
-            <p data-lang="en" style="display: none;">You can reach us through the following methods:</p>
-
-            <ul>
-                <li data-lang="zh">电子邮件：gao.junbin.cn@gmail.com</li>
-                <li data-lang="en" style="display: none;">Email: gao.junbin.cn@gmail.com</li>
-
-                <li data-lang="zh">Github Issue：<a href="https://github.com/gaojunbin/GCR/issues">https://github.com/gaojunbin/GCR/issues</a></li>
-                <li data-lang="en" style="display: none;">Github Issue: <a href="https://github.com/gaojunbin/GCR/issues">https://github.com/gaojunbin/GCR/issues</a></li>
-
-                <li data-lang="zh">地址：MD1, 12 Science Drive 2, Singapore 117549</li>
-                <li data-lang="en" style="display: none;">Address: MD1, 12 Science Drive 2, Singapore 117549</li>
-            </ul>
-        </div>
-
-        <!-- <div class="contact-form">
-            <h3 data-lang="zh">发送消息</h3>
-            <h3 data-lang="en" style="display: none;">Send a Message</h3>
-
-            <form action="#" method="post">
-                <div class="form-group">
-                    <label for="name" data-lang="zh">姓名：</label>
-                    <label for="name" data-lang="en" style="display: none;">Name:</label>
-                    <input type="text" id="name" name="name" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="email" data-lang="zh">电子邮件：</label>
-                    <label for="email" data-lang="en" style="display: none;">Email:</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="message" data-lang="zh">留言：</label>
-                    <label for="message" data-lang="en" style="display: none;">Message:</label>
-                    <textarea id="message" name="message" rows="5" required></textarea>
-                </div>
-
-                <div class="form-group">
-                    <button type="submit" data-lang="zh">发送</button>
-                    <button type="submit" data-lang="en" style="display: none;">Send</button>
-                </div>
-            </form>
-        </div> -->
-    </section>
-    <style>
-        #contact {
-            padding: 60px 40px;
-            background: rgba(255, 255, 255, 0.6);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 24px;
-            margin: 40px auto;
-            max-width: 1000px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
-        }
-
-        #contact h2 {
-            font-size: 48px;
-            font-weight: 700;
-            margin-bottom: 32px;
-            color: #1d1d1f;
-            text-align: center;
-            letter-spacing: -0.02em;
-        }
-
-        .contact-info ul {
-            list-style-type: none;
-            padding-left: 0;
-        }
-
-        .contact-info li {
-            margin-bottom: 16px;
-            font-size: 17px;
-            color: #86868b;
-            font-weight: 400;
-        }
-
-        .contact-form {
-            margin-top: 30px;
-        }
-
-        .contact-form .form-group {
-            margin-bottom: 20px;
-        }
-
-        .contact-form label {
-            font-size: 16px;
-            color: #333;
-        }
-
-        .contact-form input, .contact-form textarea {
-            width: 100%;
-            padding: 10px;
-            font-size: 16px;
-            margin-top: 5px;
-            border-radius: 5px;
-            border: 1px solid #ccc;
-            box-sizing: border-box;
-        }
-
-        .contact-form button {
-            padding: 10px 20px;
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        .contact-form button:hover {
-            background-color: #45a049;
-        }
-    </style>
-</main>
-
-<footer>
-    <p>CopyRight © 2024 Junbin GCR All Rights Reserved.</p>
-</footer>
-
+    <!-- Copy Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/terminal-demos.js"></script>
+    <script src="assets/app.js"></script>
 </body>
 </html>

@@ -15,13 +15,14 @@ The documentation site behind [gcr.junbingao.com](https://gcr.junbingao.com).
 ## Mirroring GCR
 
 `sync-gcr.sh` keeps a shallow clone of the GCR repository beside this checkout
-and publishes three generated files into `html/`:
+and publishes generated files into `html/`:
 
 | file | purpose |
 | --- | --- |
 | `install.sh` | the installer, so `curl -fsSL https://gcr.junbingao.com/install.sh \| sh` works |
 | `gcr.tar.gz` | the repository, unpacking to `GCR/`, used by the installer instead of cloning from GitHub |
 | `gcr.commit` | the commit the mirror sits on, also used to skip needless republishing |
+| `data/manual*.md`, `data/manual*.pdf` | synced bilingual Markdown & PDF manuals from `GCR/doc/` |
 
 Run it once by hand, then from cron:
 
