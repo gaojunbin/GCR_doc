@@ -1,4 +1,4 @@
-/* GCR Interactive High-DPI Terminal Showcase Engine */
+/* GCR Interactive Terminal Showcase */
 (function () {
     const PROMPT_LOCAL = `<span class="t-p10k-dir"> ~/projects/gcr </span><span class="t-p10k-git"> main ✓ </span> <span class="t-accent">❯</span> `;
     const PROMPT_SSH = `<span class="t-p10k-ssh"> gpu-01 </span><span class="t-p10k-dir"> ~/experiments </span> <span class="t-accent">❯</span> `;
@@ -11,12 +11,11 @@
     const SCENES = [
         {
             id: "hub",
-            cmd: "ohmyshell",
-            windowTitle: "zsh — ~/projects/gcr — GCR Interactive Hub",
-            tabTitle: { zh: "交互菜单 & 模糊检索", en: "Interactive Hub" },
+            windowTitle: "zsh — ~/projects/gcr",
+            tabTitle: { zh: "交互菜单", en: "Menus" },
             caption: {
-                zh: "<strong>零记忆负担</strong>：只需记住 <code>ohmyshell</code> 和 <code>ohmytool</code>，方向键选择、按 <code>/</code> 实时模糊过滤，<code>q/Esc</code> 原地返回上一级。",
-                en: "<strong>Zero memorization</strong>: Just remember <code>ohmyshell</code> &amp; <code>ohmytool</code>. Navigate with arrows, hit <code>/</code> to live-filter, and <code>q/Esc</code> to step back cleanly."
+                zh: "通过 <code>ohmyshell</code> 与 <code>ohmytool</code> 进入所有功能，按 <code>/</code> 实时搜索过滤，<code>q</code> 或 <code>Esc</code> 返回上一级。",
+                en: "Access every command from <code>ohmyshell</code> and <code>ohmytool</code>. Press <code>/</code> to filter live, or <code>q</code> / <code>Esc</code> to step back."
             },
             duration: 7200,
             frames: [
@@ -97,12 +96,11 @@ ${PROMPT_LOCAL}${cursor()}`
         },
         {
             id: "aicoding",
-            cmd: "install_aicoding",
-            windowTitle: "zsh — AI Coding Agents Manager",
-            tabTitle: { zh: "AI 编程助手全家桶", en: "AI Coding Agents" },
+            windowTitle: "zsh — install_aicoding",
+            tabTitle: { zh: "AI 编程助手", en: "AI Agents" },
             caption: {
-                zh: "<strong>一站式 AI 编程工作流</strong>：<code>install_aicoding</code> 批量检测并升级 Claude Code、Codex、Cursor CLI、Grok、Antigravity、Pi；输入 <code>cc</code> / <code>cx</code> 秒启，<code>cx_init</code> 校验并自动配置端点。",
-                en: "<strong>Unified AI coding stack</strong>: <code>install_aicoding</code> checks &amp; updates Claude Code, Codex, Cursor CLI, Grok, Antigravity &amp; Pi in one pass. Launch fast with <code>cc</code> / <code>cx</code>."
+                zh: "<code>install_aicoding</code> 统一检查并更新 Claude Code、Codex、Cursor、Grok、Antigravity 与 Pi；<code>cx_init</code> 校验后自动写入配置。",
+                en: "<code>install_aicoding</code> checks and updates Claude Code, Codex, Cursor, Grok, Antigravity and Pi in one pass; <code>cx_init</code> validates endpoints before writing config."
             },
             duration: 7400,
             frames: [
@@ -168,12 +166,11 @@ ${PROMPT_LOCAL}<span class="t-bold">cx</span>${cursor()}`
         },
         {
             id: "transfer",
-            cmd: "tssh / download",
-            windowTitle: "tssh — Multi-Server Login & Drag-Drop Transfer",
-            tabTitle: { zh: "集群登录 & 文件传输", en: "SSH & File Transfer" },
+            windowTitle: "tssh — nscc-nus01",
+            tabTitle: { zh: "SSH 与传输", en: "SSH & Transfer" },
             caption: {
-                zh: "<strong>告别第三方传输软件</strong>：<code>tssh</code> 分组检索秒连服务器，本地文件直接拖拽进终端即可高速上传，<code>download</code> 菜单点选即可回传本地。",
-                en: "<strong>No more SFTP clients</strong>: Search grouped servers with <code>tssh</code>, drag &amp; drop files directly onto the terminal to upload, or run <code>download</code> to pick files back."
+                zh: "<code>tssh</code> 分组检索登录服务器，本地文件拖拽进终端直接上传，<code>download</code> 列表点选即可下载。",
+                en: "Search grouped servers with <code>tssh</code>, drag files onto the terminal to upload, and pick remote files to save locally with <code>download</code>."
             },
             duration: 7200,
             frames: [
@@ -224,12 +221,11 @@ ${PROMPT_SSH}${cursor()}`
         },
         {
             id: "autocomplete",
-            cmd: "zsh-myincr & j",
-            windowTitle: "zsh — Smart Fuzzy Autocomplete & Autojump",
-            tabTitle: { zh: "智能补全 & 目录秒跳", en: "Fuzzy & Autojump" },
+            windowTitle: "zsh — ~/research/ml-lab",
+            tabTitle: { zh: "补全与跳转", en: "Completion" },
             caption: {
-                zh: "<strong>丝滑键入体验</strong>：内置 <code>zsh-myincr</code> 大小写不敏感补全 + 历史命令联想，配合 <code>j</code> 智能目录学习，几下按键直达目标路径。",
-                en: "<strong>Effortless typing</strong>: Case-insensitive incremental completion with history autosuggestions, paired with <code>j</code> smart frequency-based directory jumping."
+                zh: "大小写不敏感的实时补全与历史联想，配合 <code>j</code> 智能目录跳转和 <code>sz</code> 磁盘分析。",
+                en: "Case-insensitive fuzzy completion and history suggestions, paired with <code>j</code> directory jumping and <code>sz</code> disk usage."
             },
             duration: 6400,
             frames: [
@@ -275,12 +271,11 @@ ${PROMPT_LAB}${cursor()}`
         },
         {
             id: "saferm",
-            cmd: "del / empty_trash",
-            windowTitle: "zsh — safe-rm Trash Protection",
-            tabTitle: { zh: "安全删除 & 回收站", en: "Safe Delete & Trash" },
+            windowTitle: "zsh — safe-rm",
+            tabTitle: { zh: "安全删除", en: "Safe Delete" },
             caption: {
-                zh: "<strong>再也不怕手滑 rm -rf</strong>：文件和目录统一 <code>del</code> 移入回收站，同名自动加时间戳防覆盖，<code>empty_trash</code> 可视化清理空间。",
-                en: "<strong>Fearless file cleanup</strong>: <code>del</code> moves both files and folders safely into Trash with automatic timestamps, and <code>empty_trash</code> shows size before cleaning."
+                zh: "<code>del</code> 统一将文件和文件夹移入回收站并自动保留时间戳，<code>empty_trash</code> 按体积或天数清理。",
+                en: "<code>del</code> moves files and directories to Trash with automatic timestamps; <code>empty_trash</code> clears everything or items older than 30 days."
             },
             duration: 6600,
             frames: [
@@ -320,12 +315,11 @@ ${PROMPT_LAB}${cursor()}`
         },
         {
             id: "code",
-            cmd: "code <remote_file>",
-            windowTitle: "ssh gpu-01 — Remote Editing via Local VS Code",
-            tabTitle: { zh: "远程文件无缝编辑", en: "Remote VS Code" },
+            windowTitle: "ssh gpu-01 — code",
+            tabTitle: { zh: "远程编辑", en: "Remote Edit" },
             caption: {
-                zh: "<strong>用本地 IDE 编辑远程文件</strong>：在服务器上直接输入 <code>code config.yaml</code>，自动通过 rmate 隧道唤起本地 VS Code / Sublime，保存即实时回传。",
-                en: "<strong>Edit remote files in local IDE</strong>: Type <code>code config.yaml</code> on any SSH server to open it in local VS Code / Sublime with instant save-back sync."
+                zh: "在远程终端运行 <code>code</code>，直接调用本地 VS Code 或 Sublime 编辑文件并保存即自动回传。",
+                en: "Run <code>code</code> on any SSH server to edit files in your local VS Code or Sublime with automatic save-back."
             },
             duration: 6400,
             frames: [
@@ -334,15 +328,15 @@ ${PROMPT_LAB}${cursor()}`
                     t: 1100,
                     html: `${PROMPT_SSH}<span class="t-bold">code</span> train_config.yaml
 
-  <span class="t-cyan">⠋</span> <span class="t-muted">Tunneling train_config.yaml via RmatePort 52698 → local VS Code...</span>`
+  <span class="t-cyan">⠋</span> <span class="t-muted">Tunneling train_config.yaml via RmatePort 52698 → local editor...</span>`
                 },
                 {
                     t: 2200,
                     html: `${PROMPT_SSH}<span class="t-bold">code</span> train_config.yaml
 
-  <span class="t-muted">╭─</span> <span class="t-bold t-accent">Local VS Code · Remote Sync</span> <span class="t-muted">─────────────────────────────╮</span>
+  <span class="t-muted">╭─</span> <span class="t-bold t-accent">Local Editor · Remote Sync</span> <span class="t-muted">────────────────────────────────╮</span>
   <span class="t-muted">│</span>  <span class="t-purple">model</span>:       <span class="t-ok">"qwen3-coder-32b"</span>
-  <span class="t-muted">│</span>  <span class="t-purple">batch_size</span>:  <span class="t-amber">64</span>  <span class="t-muted"># edited in local VS Code (⌘S)</span>
+  <span class="t-muted">│</span>  <span class="t-purple">batch_size</span>:  <span class="t-amber">64</span>  <span class="t-muted"># edited locally (⌘S)</span>
   <span class="t-muted">│</span>  <span class="t-purple">lr</span>:          <span class="t-amber">2e-5</span>
   <span class="t-muted">│</span>  <span class="t-purple">precision</span>:   <span class="t-ok">"bf16"</span>
   <span class="t-muted">╰─────────────────────────────────────────────────────────────╯</span>
@@ -366,7 +360,6 @@ ${PROMPT_SSH}${cursor()}`
     let isPlaying = true;
     let elapsed = 0;
     let lastTick = 0;
-    let rafId = null;
     let currentLang = "zh";
     let lastFrameIdx = -1;
 
@@ -384,16 +377,13 @@ ${PROMPT_SSH}${cursor()}`
     function renderTabs() {
         tabsContainer.innerHTML = SCENES.map((s, idx) => `
             <button class="demo-tab ${idx === activeIndex ? "active" : ""}" data-scene="${idx}" type="button">
-                <span class="demo-tab-cmd">${s.cmd}</span>
-                <span class="demo-tab-title">${s.tabTitle[currentLang]}</span>
+                ${s.tabTitle[currentLang]}
                 <span class="demo-tab-progress" id="demo-prog-${idx}"></span>
             </button>
         `).join("");
 
         tabsContainer.querySelectorAll(".demo-tab").forEach(btn => {
-            btn.addEventListener("click", () => {
-                selectScene(Number(btn.dataset.scene));
-            });
+            btn.addEventListener("click", () => selectScene(Number(btn.dataset.scene)));
         });
     }
 
@@ -414,7 +404,7 @@ ${PROMPT_SSH}${cursor()}`
         tabsContainer.querySelectorAll(".demo-tab").forEach((el, i) => {
             el.classList.toggle("active", i === activeIndex);
             const prog = document.getElementById(`demo-prog-${i}`);
-            if (prog) prog.style.width = "0%";
+            if (prog) prog.style.transform = "scaleX(0)";
         });
         updateCaptionAndTitle();
         renderFrameAt(0);
@@ -430,9 +420,9 @@ ${PROMPT_SSH}${cursor()}`
             lastFrameIdx = frameIdx;
             screenEl.innerHTML = scene.frames[frameIdx].html;
         }
-        const pct = Math.min(100, (ms / scene.duration) * 100);
+        const ratio = Math.min(1, ms / scene.duration);
         const prog = document.getElementById(`demo-prog-${activeIndex}`);
-        if (prog) prog.style.width = `${pct.toFixed(1)}%`;
+        if (prog) prog.style.transform = `scaleX(${ratio.toFixed(3)})`;
     }
 
     function tick(now) {
@@ -449,7 +439,7 @@ ${PROMPT_SSH}${cursor()}`
                 renderFrameAt(elapsed);
             }
         }
-        rafId = requestAnimationFrame(tick);
+        requestAnimationFrame(tick);
     }
 
     playPauseBtn.addEventListener("click", () => {
@@ -468,9 +458,17 @@ ${PROMPT_SSH}${cursor()}`
     prevBtn.addEventListener("click", () => selectScene(activeIndex - 1));
     nextBtn.addEventListener("click", () => selectScene(activeIndex + 1));
 
-    // Pause animation when user hovers over terminal screen to read comfortably
-    screenEl.addEventListener("mouseenter", () => { screenEl.dataset.wasPlaying = isPlaying ? "1" : "0"; isPlaying = false; updateCaptionAndTitle(); });
-    screenEl.addEventListener("mouseleave", () => { if (screenEl.dataset.wasPlaying === "1") { isPlaying = true; updateCaptionAndTitle(); } });
+    screenEl.addEventListener("mouseenter", () => {
+        screenEl.dataset.wasPlaying = isPlaying ? "1" : "0";
+        isPlaying = false;
+        updateCaptionAndTitle();
+    });
+    screenEl.addEventListener("mouseleave", () => {
+        if (screenEl.dataset.wasPlaying === "1") {
+            isPlaying = true;
+            updateCaptionAndTitle();
+        }
+    });
 
     window.GCRTerminalDemo = {
         setLang(lang) {
@@ -484,5 +482,5 @@ ${PROMPT_SSH}${cursor()}`
     renderTabs();
     updateCaptionAndTitle();
     renderFrameAt(0);
-    rafId = requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
 })();
